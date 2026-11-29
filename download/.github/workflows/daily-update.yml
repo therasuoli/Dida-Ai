@@ -1,0 +1,52 @@
+name: Dida AI — Daily Database Update
+
+on:
+  schedule:
+    # هر روز ساعت ۰۳:۰۰ UTC (۰۶:۳۰ تهران)
+    - cron: "0 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    name: Run Dida AI Data Collector
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        working-directory: download
+        run: |
+          npm install --no-audit --no-fund
+
+      - name: Run Collector
+        working-directory: download
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-flash-latest
+          # DIDA_DATA_SOURCE: ${{ secrets.DIDA_DATA_SOURCE }}  # منبع مجاز (اختیاری)
+        run: node collector/collect.js
+
+      - name: Export DB (sync from app)
+        working-directory: download
+        run: node ../scripts/export_db.js || true
+
+      - name: Commit updated database
+        run: |
+          git config user.name "Dida AI Bot"
+          git config user.email "bot@dida-ai.local"
+          git add download/data/*.json || true
+          if git diff --cached --quiet; then
+            echo "تغییری برای commit نیست."
+          else
+            git commit -m "chore(data): daily update $(date -u +'%Y-%m-%d')"
+            git push
+          fi

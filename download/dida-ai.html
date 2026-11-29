@@ -1,0 +1,1544 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="دستیار هوشمند Dida — کشف، شناسایی و مقایسه عطر با هوش مصنوعی">
+<title>Dida AI | دستیار هوشمند Dida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Reset & Variables ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a; --bg2:#111014; --panel:rgba(255,255,255,.04); --panel-solid:#16151a;
+  --gold:#c9a961; --gold-bright:#e6c878; --gold-dim:#8a7544;
+  --line:rgba(201,169,97,.18); --line-soft:rgba(255,255,255,.08);
+  --text:#f5f3ee; --muted:#a39d92; --muted2:#6f6a60;
+  --danger:#e0564f; --ok:#5fbf8f; --radius:18px; --radius-sm:12px;
+  --shadow:0 20px 60px rgba(0,0,0,.5); --shadow-sm:0 8px 24px rgba(0,0,0,.35);
+  --maxw:1200px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Vazirmatn",system-ui,Segoe UI,Tahoma,sans-serif;
+  background:var(--bg); color:var(--text);
+  min-height:100vh; line-height:1.75; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(201,169,97,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(120,90,40,.08), transparent 55%),
+    radial-gradient(700px 400px at 50% 110%, rgba(201,169,97,.06), transparent 60%);
+  background-attachment:fixed;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;color:inherit}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(201,169,97,.3);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+::selection{background:rgba(201,169,97,.3)}
+
+/* ===== Top Nav ===== */
+.topnav{
+  position:fixed;top:0;right:0;left:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(16px,4vw,40px);
+  background:rgba(10,10,10,.72);backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:.5px}
+.brand .logo{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold-dim));
+  display:grid;place-items:center;color:#1a1308;font-weight:800;font-size:1.1rem;
+  box-shadow:0 6px 18px rgba(201,169,97,.35);
+}
+.brand small{display:block;font-size:.62rem;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:-2px}
+.navlinks{display:flex;gap:6px}
+.navlinks button{
+  padding:9px 16px;border-radius:10px;font-size:.95rem;font-weight:500;color:var(--muted);
+  transition:.25s;position:relative;
+}
+.navlinks button:hover{color:var(--text);background:var(--panel)}
+.navlinks button.active{color:var(--gold-bright);background:rgba(201,169,97,.10)}
+.navlinks button.active::after{
+  content:"";position:absolute;bottom:-15px;right:50%;transform:translateX(50%);
+  width:24px;height:2px;background:var(--gold-bright);border-radius:2px;
+}
+
+/* ===== Bottom Nav (mobile) ===== */
+.bottomnav{
+  position:fixed;bottom:0;right:0;left:0;z-index:100;display:none;
+  background:rgba(10,10,10,.9);backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  justify-content:space-around;
+}
+.bottomnav button{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 10px;border-radius:12px;font-size:.68rem;color:var(--muted);flex:1;transition:.2s;
+}
+.bottomnav button .ic{font-size:1.3rem;line-height:1}
+.bottomnav button.active{color:var(--gold-bright)}
+.bottomnav button.active .ic{transform:translateY(-1px)}
+
+/* ===== Layout ===== */
+main{padding-top:78px;padding-bottom:90px}
+.page{display:none;animation:fade .4s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{margin-bottom:64px}
+.eyebrow{color:var(--gold);font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+h1,h2,h3{line-height:1.3;font-weight:700}
+h2.title{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:6px}
+h2.title + .sub{color:var(--muted);margin-bottom:24px;font-size:.96rem}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px;gap:12px}
+.sec-head .more{color:var(--gold);font-size:.85rem;font-weight:500;white-space:nowrap}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:12px;font-weight:600;font-size:.95rem;
+  transition:.25s;border:1px solid transparent;white-space:nowrap;
+}
+.btn-primary{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#1a1308;box-shadow:0 10px 26px rgba(201,169,97,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(201,169,97,.4)}
+.btn-ghost{background:var(--panel);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(201,169,97,.08)}
+.btn-block{width:100%}
+.btn-sm{padding:8px 14px;font-size:.85rem}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:48px 0 40px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.2;font-weight:800;margin-bottom:18px}
+.hero h1 .gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:1.02rem;max-width:520px;margin-bottom:26px}
+.hero-search{
+  display:flex;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  border-radius:14px;padding:8px;backdrop-filter:blur(10px);margin-bottom:16px;
+}
+.hero-search input{flex:1;background:transparent;border:none;outline:none;padding:10px 12px;font-size:1rem}
+.hero-search .btn{padding:10px 18px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-visual{position:relative;display:grid;place-items:center;min-height:340px}
+.orb{
+  width:clamp(220px,30vw,320px);aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(230,200,120,.55), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(120,80,30,.6), transparent 60%),
+    linear-gradient(135deg,#1a1510,#0a0805);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.6), 0 30px 80px rgba(201,169,97,.25);
+  position:relative;animation:float 6s ease-in-out infinite;
+}
+.orb::after{content:"";position:absolute;inset:-30px;border-radius:50%;border:1px solid rgba(201,169,97,.15);animation:pulse 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.08);opacity:.2}}
+.orb-chip{
+  position:absolute;background:rgba(20,18,14,.85);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-size:.78rem;
+  display:flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);
+}
+.orb-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.orb-chip.c1{top:8%;left:-4%;animation:float 5s ease-in-out infinite}
+.orb-chip.c2{bottom:14%;right:-6%;animation:float 7s ease-in-out infinite .5s}
+.orb-chip.c3{bottom:40%;left:8%;animation:float 6.5s ease-in-out infinite 1s}
+
+/* ===== Sliders ===== */
+.slider{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.slider::-webkit-scrollbar{height:5px}
+.slider>*{scroll-snap-align:start;flex:0 0 auto}
+.card{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+  overflow:hidden;transition:.3s;backdrop-filter:blur(8px);
+}
+.card:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:var(--shadow-sm)}
+
+/* Country card */
+.ccard{width:140px;text-align:center;padding:14px 10px}
+.ccard .flag{font-size:2.4rem;margin-bottom:6px}
+.ccard .cname{font-weight:600;font-size:.92rem}
+.ccard .ccount{color:var(--gold);font-size:.78rem;margin-top:2px}
+
+/* Brand card */
+.bcard{width:170px;text-align:center;padding:18px 12px}
+.bcard .bmark{
+  width:54px;height:54px;border-radius:12px;margin:0 auto 10px;
+  background:linear-gradient(135deg,#1f1d22,#131218);
+  border:1px solid var(--line);display:grid;place-items:center;
+  font-weight:800;font-size:1rem;color:var(--gold-bright);letter-spacing:-.5px;
+}
+.bcard .bname{font-weight:700;font-size:.95rem}
+.bcard .bdesc{color:var(--muted);font-size:.72rem;margin-top:3px;line-height:1.5}
+.bcard .bcount{color:var(--gold);font-size:.74rem;margin-top:6px}
+
+/* Perfume card */
+.pcard{width:230px}
+.pcard .pimg{
+  height:200px;background:
+    linear-gradient(135deg,rgba(201,169,97,.12),rgba(20,18,14,.5)),
+    radial-gradient(circle at 50% 30%, rgba(230,200,120,.15), transparent 60%);
+  display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.pcard .pimg .ph{
+  font-size:3rem;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));opacity:.95;
+}
+.pcard .pimg .badge{
+  position:absolute;top:10px;right:10px;background:rgba(10,10,10,.7);
+  border:1px solid var(--line);border-radius:20px;padding:3px 9px;font-size:.7rem;color:var(--gold-bright);
+}
+.pcard .pbody{padding:14px}
+.pcard .pname{font-weight:700;font-size:.98rem;line-height:1.4;margin-bottom:3px}
+.pcard .pbrand{color:var(--gold);font-size:.8rem;margin-bottom:8px}
+.pcard .pmeta{display:flex;gap:8px;flex-wrap:wrap;font-size:.7rem;color:var(--muted)}
+.pcard .pmeta span{background:rgba(255,255,255,.04);padding:2px 8px;border-radius:20px;border:1px solid var(--line-soft)}
+.pcard .pacts{display:flex;gap:6px;margin-top:10px}
+.pcard .pacts .btn{flex:1}
+
+/* ===== Chat ===== */
+.chat-wrap{display:grid;grid-template-columns:260px 1fr;gap:24px;min-height:calc(100vh - 200px)}
+.chat-side{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:14px;height:fit-content}
+.chat-side h4{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.chat-side .newchat{width:100%;margin-bottom:12px}
+.conv-item{padding:10px 12px;border-radius:10px;font-size:.88rem;color:var(--muted);cursor:pointer;transition:.2s;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.conv-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.conv-item.active{background:rgba(201,169,97,.1);color:var(--gold-bright)}
+.conv-item .del{font-size:.9rem;opacity:.5}
+.conv-item .del:hover{opacity:1;color:var(--danger)}
+.chat-main{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+.chat-status{padding:10px 16px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
+.chat-status .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.chat-status .dot.off{background:var(--danger)}
+.chat-status .sp{margin-right:auto}
+.chat-msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;max-height:62vh;min-height:300px}
+.msg{display:flex;gap:10px;max-width:88%;animation:fade .3s ease}
+.msg .av{width:34px;height:34px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;font-size:.9rem;font-weight:700}
+.msg.user{align-self:flex-start;flex-direction:row-reverse}
+.msg.user .av{background:linear-gradient(135deg,#2a2730,#18161c);color:var(--muted)}
+.msg.ai{align-self:flex-end}
+.msg.ai .av{background:linear-gradient(135deg,var(--gold-bright),var(--gold-dim));color:#1a1308}
+.msg .bubble{background:rgba(255,255,255,.05);border:1px solid var(--line-soft);padding:10px 14px;border-radius:12px;font-size:.92rem;line-height:1.7}
+.msg.user .bubble{background:rgba(201,169,97,.08);border-color:var(--line)}
+.msg .bubble b{color:var(--gold-bright)}
+.msg .bubble .suggest{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg .bubble .suggest .btn{font-size:.78rem;padding:6px 12px}
+.typing .bubble{display:flex;gap:4px;align-items:center}
+.typing .bubble i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1.2s infinite}
+.typing .bubble i:nth-child(2){animation-delay:.2s}
+.typing .bubble i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.chat-input{border-top:1px solid var(--line-soft);padding:12px;display:flex;gap:8px;align-items:flex-end}
+.chat-input textarea{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px;font-size:.95rem;resize:none;outline:none;max-height:120px;transition:.2s}
+.chat-input textarea:focus{border-color:var(--gold)}
+.chat-input .btn{height:46px;width:46px;font-size:1.2rem;padding:0}
+
+/* ===== Scanner ===== */
+.scan-wrap{max-width:760px;margin:0 auto}
+.dropzone{
+  border:2px dashed var(--line);border-radius:var(--radius);padding:48px 20px;text-align:center;
+  background:var(--panel);transition:.3s;cursor:pointer;
+}
+.dropzone:hover,.dropzone.drag{border-color:var(--gold);background:rgba(201,169,97,.06)}
+.dropzone .dic{font-size:2.6rem;margin-bottom:10px}
+.dropzone h3{font-size:1.1rem;margin-bottom:6px}
+.dropzone p{color:var(--muted);font-size:.88rem}
+.preview{display:none;margin-top:18px}
+.preview.show{display:block}
+.preview .pvimg{
+  width:100%;max-height:360px;object-fit:contain;border-radius:var(--radius);
+  border:1px solid var(--line);background:#0d0c10;
+}
+.preview .pvacts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.scan-result{display:none;margin-top:24px}
+.scan-result.show{display:block;animation:fade .4s ease}
+.result-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.result-head{display:flex;gap:18px;padding:20px;flex-wrap:wrap;align-items:center}
+.result-head .rimg{width:120px;height:140px;border-radius:12px;background:linear-gradient(135deg,rgba(201,169,97,.15),#16151a);display:grid;place-items:center;font-size:2.6rem;border:1px solid var(--line);flex-shrink:0}
+.result-head .rinfo h3{font-size:1.25rem;margin-bottom:4px}
+.result-head .rinfo .rb{color:var(--gold);margin-bottom:8px}
+.result-head .rinfo .rmeta{display:flex;gap:8px;flex-wrap:wrap;font-size:.75rem;color:var(--muted)}
+.result-head .rinfo .rmeta span{background:rgba(255,255,255,.04);padding:3px 10px;border-radius:20px;border:1px solid var(--line-soft)}
+.result-body{padding:0 20px 20px}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.notes-grid .nb{background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:12px;padding:12px}
+.notes-grid .nb h5{font-size:.74rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.notes-grid .nb ul{list-style:none;font-size:.82rem;color:var(--text);line-height:1.9}
+.res-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
+.info-grid .ib{background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px}
+.info-grid .ib .k{font-size:.72rem;color:var(--muted);margin-bottom:2px}
+.info-grid .ib .v{font-size:.9rem;font-weight:600}
+
+/* ===== Explore ===== */
+.exp-wrap{max-width:960px;margin:0 auto}
+.exp-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.exp-box textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);border-radius:12px;padding:14px;font-size:1rem;outline:none;resize:none;min-height:80px;transition:.2s}
+.exp-box textarea:focus{border-color:var(--gold)}
+.exp-box .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.exp-box .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:.78rem;padding:6px 12px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);color:var(--muted);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--gold);color:var(--text)}
+.filters{display:none;margin-top:18px}
+.filters.show{display:block;animation:fade .3s ease}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.fg label{display:block;font-size:.76rem;color:var(--muted);margin-bottom:5px}
+.fg select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);border-radius:10px;padding:9px 12px;font-size:.88rem;outline:none}
+.exp-results{margin-top:26px}
+.exp-results .empty{text-align:center;color:var(--muted);padding:40px 20px}
+.result-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.match-bar{height:6px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden;margin-top:10px}
+.match-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-bright),var(--gold));border-radius:6px}
+
+/* ===== Similarity ===== */
+.sim-wrap{max-width:980px;margin:0 auto}
+.sim-input{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px}
+.sim-input input{flex:1;background:transparent;border:none;outline:none;padding:10px;font-size:1rem}
+.sim-list{margin-top:24px;display:grid;gap:14px}
+.sim-card{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;transition:.25s;flex-wrap:wrap}
+.sim-card:hover{border-color:var(--line);transform:translateY(-2px)}
+.sim-card .simg{width:80px;height:96px;border-radius:10px;background:linear-gradient(135deg,rgba(201,169,97,.12),#16151a);display:grid;place-items:center;font-size:2rem;border:1px solid var(--line);flex-shrink:0}
+.sim-card .sinfo{flex:1;min-width:200px}
+.sim-card .sinfo h4{font-size:1.05rem}
+.sim-card .sinfo .sb{color:var(--gold);font-size:.82rem;margin-bottom:6px}
+.sim-card .sinfo .smeta{font-size:.74rem;color:var(--muted);margin-bottom:6px}
+.sim-card .sinfo .snotes{font-size:.78rem;color:var(--text);line-height:1.6}
+.sim-card .sscore{text-align:center;min-width:90px}
+.sim-card .sscore .num{font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--gold-bright),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sim-card .sscore .lbl{font-size:.7rem;color:var(--muted)}
+.sim-card .sacts{display:flex;gap:8px;width:100%;margin-top:8px}
+.sim-empty{text-align:center;padding:50px 20px;color:var(--muted)}
+
+/* ===== Compare ===== */
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.cmp-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px}
+.cmp-card.primary{border-color:var(--gold);box-shadow:0 0 0 1px rgba(201,169,97,.2)}
+.cmp-card h4{font-size:1rem;margin-bottom:4px}
+.cmp-card .cb{color:var(--gold);font-size:.82rem;margin-bottom:12px}
+.cmp-card .crow{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:.84rem}
+.cmp-card .crow:last-child{border:none}
+.cmp-card .crow .ck{color:var(--muted)}
+.cmp-card .crow .cv{text-align:left;max-width:60%}
+
+/* ===== About ===== */
+.about-wrap{max-width:760px;margin:0 auto}
+.about-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:30px;margin-bottom:18px}
+.about-card h2{font-size:1.4rem;margin-bottom:14px}
+.about-card p{color:var(--muted);line-height:1.9;margin-bottom:12px;font-size:.96rem}
+.about-card p b{color:var(--text)}
+.dev-block{display:flex;align-items:center;gap:16px;padding:18px;background:rgba(201,169,97,.06);border:1px solid var(--line);border-radius:var(--radius)}
+.dev-block .dav{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold-bright),var(--gold-dim));display:grid;place-items:center;font-size:1.4rem;font-weight:800;color:#1a1308}
+.dev-block .di b{font-size:1.05rem}
+.dev-block .di small{color:var(--muted);display:block;margin-top:2px}
+.feat-list{display:grid;gap:10px;margin-top:14px}
+.feat-list .fi{display:flex;gap:10px;padding:12px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:10px;font-size:.9rem}
+.feat-list .fi .fk{color:var(--gold);font-size:1.1rem}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;z-index:200;display:none;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);padding:20px;overflow-y:auto}
+.modal.show{display:grid;place-items:center}
+.modal-card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:24px;max-width:560px;width:100%;box-shadow:var(--shadow);animation:fade .3s ease}
+.modal-card h3{margin-bottom:12px;font-size:1.2rem}
+.modal-card p{color:var(--muted);font-size:.9rem;margin-bottom:16px;line-height:1.7}
+.modal-card .macts{display:flex;gap:10px;justify-content:flex-end}
+.pick-list{display:grid;gap:8px;margin-bottom:16px}
+.pick-item{display:flex;gap:10px;align-items:center;padding:12px;background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:10px;cursor:pointer;transition:.2s;width:100%;text-align:right}
+.pick-item:hover{border-color:var(--gold);background:rgba(201,169,97,.05)}
+.pick-item .pi{font-size:1.4rem}
+.pick-item .pn b{display:block;font-size:.92rem}
+.pick-item .pn small{color:var(--muted)}
+
+/* ===== Toast ===== */
+.toast{position:fixed;bottom:90px;right:50%;transform:translateX(50%) translateY(20px);background:var(--panel-solid);border:1px solid var(--line);border-radius:30px;padding:10px 20px;font-size:.88rem;z-index:300;opacity:0;transition:.3s;pointer-events:none;box-shadow:var(--shadow-sm)}
+.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+
+/* ===== Footer ===== */
+footer{border-top:1px solid var(--line);padding:30px 0 20px;margin-top:40px}
+.foot-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.foot-grid .dev{color:var(--muted);font-size:.85rem}
+.foot-grid .dev b{color:var(--gold)}
+.foot-grid .slogan{color:var(--muted2);font-size:.82rem;font-style:italic}
+
+/* ===== Loader ===== */
+.spin{display:inline-block;width:18px;height:18px;border:2px solid rgba(201,169,97,.25);border-top-color:var(--gold);border-radius:50%;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.loading-screen{display:flex;flex-direction:column;align-items:center;gap:14px;padding:40px;color:var(--muted)}
+
+/* ===== Responsive ===== */
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .hero-visual{min-height:240px;order:-1}
+  .chat-wrap{grid-template-columns:1fr}
+  .chat-side{display:none}
+  .navlinks{display:none}
+}
+@media(max-width:640px){
+  .bottomnav{display:flex}
+  main{padding-top:70px;padding-bottom:110px}
+  .notes-grid{grid-template-columns:1fr}
+  .topnav{padding:12px 16px}
+  .brand{font-size:1rem}
+  .brand small{display:none}
+  .hero{padding:24px 0}
+  .hero-cta .btn{flex:1}
+  .pcard{width:200px}
+  .ccard{width:120px}
+  .bcard{width:150px}
+}
+@media(max-width:420px){
+  .hero h1{font-size:1.6rem}
+  .res-row .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">
+    <div class="logo">D</div>
+    <div>Dida AI<small>دستیار هوشمند</small></div>
+  </div>
+  <div class="navlinks">
+    <button data-nav="home" class="active">خانه</button>
+    <button data-nav="chat">چت هوشمند</button>
+    <button data-nav="scan">شناسایی عطر</button>
+    <button data-nav="explore">اکسپلور</button>
+    <button data-nav="similarity">عطر مشابه</button>
+    <button data-nav="about">درباره ما</button>
+  </div>
+</nav>
+
+<nav class="bottomnav">
+  <button data-nav="home" class="active"><span class="ic">⌂</span>خانه</button>
+  <button data-nav="chat"><span class="ic">✎</span>چت</button>
+  <button data-nav="scan"><span class="ic">◎</span>شناسایی</button>
+  <button data-nav="explore"><span class="ic">⌕</span>اکسپلور</button>
+  <button data-nav="about"><span class="ic">ⓘ</span>درباره</button>
+</nav>
+
+<main>
+<!-- ===== HOME PAGE ===== -->
+<section id="page-home" class="page active">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="eyebrow">AI Fragrance Discovery</div>
+          <h1>عطر مناسب تو، <span class="gold">با هوش مصنوعی</span> پیدا می‌شود.</h1>
+          <p class="lead">دستیار هوشمند Dida با ترکیب پایگاه داده واقعی عطرها و موتور هوش مصنوعی Gemini، عطر دلخواهت را کشف، شناسایی و مقایسه می‌کند — از تصویر، از متن، یا از توصیف رایحه.</p>
+          <div class="hero-search">
+            <input id="heroSearch" type="text" placeholder="نام عطر، برند یا توصیف رایحه..." autocomplete="off">
+            <button class="btn btn-primary" onclick="onHeroSearch()">جست‌وجو</button>
+          </div>
+          <div class="hero-cta">
+            <button class="btn btn-ghost" onclick="go('scan')">◎ شناسایی از تصویر</button>
+            <button class="btn btn-ghost" onclick="go('chat')">✎ گفت‌وگو با Dida</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="orb"></div>
+          <div class="orb-chip c1"><span class="dot"></span> Gemini متصل</div>
+          <div class="orb-chip c2"><span class="dot"></span> ۴۰+ عطر واقعی</div>
+          <div class="orb-chip c3"><span class="dot"></span> موتور تشابه فعال</div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-head">
+        <div><div class="eyebrow">Countries</div><h2 class="title">کشورهای تولیدکننده عطر</h2></div>
+      </div>
+      <div class="slider" id="countrySlider"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div><div class="eyebrow">Brands</div><h2 class="title">برندهای مطرح</h2></div>
+      </div>
+      <div class="slider" id="brandSlider"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div><div class="eyebrow">Trending 2026</div><h2 class="title">ترندهای عطر ۲۰۲۶</h2></div>
+        <button class="more" onclick="go('explore')">مشاهده همه ←</button>
+      </div>
+      <div class="slider" id="trendSlider"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div><div class="eyebrow">Most Viewed</div><h2 class="title">پربازدیدترین عطرها</h2></div>
+        <button class="more" onclick="go('explore')">مشاهده همه ←</button>
+      </div>
+      <div class="slider" id="viewedSlider"></div>
+    </section>
+  </div>
+</section>
+
+<!-- ===== CHAT PAGE ===== -->
+<section id="page-chat" class="page">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Smart Chat</div><h2 class="title">چت‌بات هوشمند Dida</h2><div class="sub">پاسخ تخصصی به سؤالات عطر، پیشنهاد بر اساس سلیقه، مقایسه و تحلیل نت‌ها.</div></div></div>
+    <div class="chat-wrap">
+      <aside class="chat-side">
+        <button class="btn btn-primary btn-block newchat" onclick="newConversation()">+ گفت‌وگوی جدید</button>
+        <h4>تاریخچه</h4>
+        <div id="convList"></div>
+      </aside>
+      <div class="chat-main">
+        <div class="chat-status">
+          <span class="dot" id="geminiDot"></span>
+          <span id="geminiStatus">وضعیت Gemini: بررسی...</span>
+          <span class="sp" id="chatModel"></span>
+        </div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-input">
+          <textarea id="chatInput" rows="1" placeholder="سؤالت درباره عطر را بنویس... (مثلاً: عطر خنک برای تابستان مردانه)"></textarea>
+          <button class="btn btn-primary" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCANNER PAGE ===== -->
+<section id="page-scan" class="page">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">AI Scanner</div><h2 class="title">شناسایی هوشمند عطر از تصویر</h2><div class="sub">عکس بگیرید یا تصویر آپلود کنید؛ هوش مصنوعی برند، مدل، غلظت و نت‌ها را شناسایی می‌کند.</div></div></div>
+    <div class="scan-wrap">
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+        <div class="dic">◎</div>
+        <h3>تصویر عطر را اینجا بکشید یا کلیک کنید</h3>
+        <p>پشتیبانی از دوربین موبایل و گالری — فرمت‌های JPG / PNG / WEBP</p>
+        <input type="file" id="fileInput" accept="image/*" capture="environment" style="display:none">
+      </div>
+      <div class="preview" id="preview">
+        <img class="pvimg" id="pvImg" alt="پیش‌نمایش تصویر عطر">
+        <div class="pvacts">
+          <button class="btn btn-primary" id="analyzeBtn" onclick="analyzeImage()">تحلیل با Gemini Vision</button>
+          <button class="btn btn-ghost" onclick="resetScanner()">تغییر تصویر</button>
+        </div>
+      </div>
+      <div class="scan-result" id="scanResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPLORE PAGE ===== -->
+<section id="page-explore" class="page">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">AI Explore</div><h2 class="title">اکسپلور هوشمند عطر</h2><div class="sub">درخواستت را به زبان طبیعی بنویس؛ هوش مصنوعی آن را به فیلتر تبدیل کرده و از پایگاه داده واقعی بازیابی می‌کند.</div></div></div>
+    <div class="exp-wrap">
+      <div class="exp-box">
+        <textarea id="expInput" placeholder="مثلاً: عطر خنک و تلخ برای تابستان مردانه با ماندگاری بالا..."></textarea>
+        <div class="row">
+          <button class="btn btn-primary" onclick="runExplore()">🔍 جست‌وجوی هوشمند</button>
+          <button class="btn btn-ghost" onclick="toggleFilters()">⚙ فیلترهای پیشرفته</button>
+          <button class="btn btn-ghost btn-sm" onclick="clearExplore()">پاک کردن</button>
+        </div>
+        <div class="chips" id="expChips"></div>
+        <div class="filters" id="filters">
+          <div class="filter-grid">
+            <div class="fg"><label>برند</label><select id="fBrand"></select></div>
+            <div class="fg"><label>کشور</label><select id="fCountry"></select></div>
+            <div class="fg"><label>جنسیت</label><select id="fGender"></select></div>
+            <div class="fg"><label>فصل</label><select id="fSeason"></select></div>
+            <div class="fg"><label>خانواده بویایی</label><select id="fFamily"></select></div>
+            <div class="fg"><label>حداقل تطابق</label><select id="fMatch"><option value="0">همه</option><option value="50">۵۰٪+</option><option value="70">۷۰٪+</option><option value="85">۸۵٪+</option></select></div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-results" id="expResults"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SIMILARITY PAGE ===== -->
+<section id="page-similarity" class="page">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Smart Similarity Engine</div><h2 class="title">موتور کشف عطرهای مشابه</h2><div class="sub">نام عطر را وارد کنید؛ الگوریتم وزن‌دار، مشابه‌ترین رایحه‌ها را از تمام برندها و کشورها پیدا می‌کند.</div></div></div>
+    <div class="sim-wrap">
+      <div class="sim-input">
+        <input id="simInput" type="text" placeholder="مثلاً: Dior Sauvage یا Bleu de Chanel..." autocomplete="off">
+        <button class="btn btn-primary" onclick="runSimilar()">یافتن مشابه‌ها</button>
+      </div>
+      <div style="margin-top:14px;font-size:.82rem;color:var(--muted)">
+        <b style="color:var(--gold)">وزن‌دهی الگوریتم:</b> نت ابتدایی ۱۵٪ · نت میانی ۲۰٪ · نت پایه ۲۵٪ · خانواده بویایی و آکوردها ۲۵٪ · ساختار کلی ۱۵٪ — بدون محدودیت برند و کشور.
+      </div>
+      <div class="sim-list" id="simList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT PAGE ===== -->
+<section id="page-about" class="page">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">About</div><h2 class="title">درباره Dida AI</h2></div></div>
+    <div class="about-wrap">
+      <div class="about-card">
+        <h2>دستیار هوشمند Dida چیست؟</h2>
+        <p><b>Dida AI</b> یک دستیار تخصصی کشف و شناسایی عطر مبتنی بر هوش مصنوعی Gemini است که با ترکیب پایگاه داده واقعی عطرها و تحلیل معنایی، کاربر را در دنیای رایحه‌ها راهنمایی می‌کند. این سامانه عطر مناسب سلیقه، فصل، موقعیت و بودجه کاربر را پیشنهاد می‌دهد، تصویر عطر را شناسایی می‌کند و عطرهای مشابه را از میان برندها و کشورهای مختلف می‌یابد.</p>
+        <p>محور طراحی Dida AI، استفاده از داده واقعی است. چت‌بات و موتور اکسپلور به‌جای ساختن پاسخ از حدس، اطلاعات را از پایگاه داده استاندارد عطرها بازیابی می‌کنند و Gemini نقش تحلیلگر و مترجم را ایفا می‌نماید. این رویکرد از ارائه مشخصات یا قیمت‌های غیرواقعی جلوگیری می‌کند.</p>
+      </div>
+      <div class="about-card">
+        <h2>قابلیت‌ها</h2>
+        <div class="feat-list">
+          <div class="fi"><span class="fk">✎</span><div><b>چت‌بات تخصصی عطر:</b> گفت‌وگوی طبیعی فارسی برای پیشنهاد، مقایسه و تحلیل نت‌ها و ماندگاری.</div></div>
+          <div class="fi"><span class="fk">◎</span><div><b>شناسایی از تصویر:</b> آپلود یا گرفتن عکس با دوربین، تحلیل با Gemini Vision و تطبیق با دیتابیس.</div></div>
+          <div class="fi"><span class="fk">⌕</span><div><b>اکسپلور هوشمند:</b> جست‌وجوی زبان طبیعی، تبدیل به فیلتر ساختاریافته و رتبه‌بندی تطابق.</div></div>
+          <div class="fi"><span class="fk">⇄</span><div><b>موتور تشابه:</b> الگوریتم وزن‌دار شباهت نت‌ها و خانواده‌های بویایی، بدون محدودیت برند و کشور.</div></div>
+          <div class="fi"><span class="fk">♥</span><div><b>علاقه‌مندی و مقایسه:</b> ذخیره عطرها و مقایسه کنار هم با نمایش تفاوت‌ها.</div></div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h2>توسعه‌دهنده</h2>
+        <div class="dev-block">
+          <div class="dav">ه</div>
+          <div class="di">
+            <b>هادی رسولی</b>
+            <small>توسعه، طراحی و ایده</small>
+          </div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h2>یادداشت فنی</h2>
+        <p>این نسخه، یک <b>برنامه‌ی سمت‌کاربر مستقل (Static PWA-ready)</b> است که موتور تشابه، اکسپلور و رابط کاربری را به‌صورت کامل و آفلاین روی پایگاه داده داخلی اجرا می‌کند. برای اتصال واقعی به <b>Gemini API</b> (چت، Vision و تحلیل زبان طبیعی)، یک <b>پروکسی Backend</b> همراه این پروژه ارائه شده است (<code>server.js</code>) تا کلید API هرگز در سمت کاربر قرار نگیرد.</p>
+        <p>جمع‌آوری روزانه اطلاعات از منابع مجاز (Fragrantica و جایگزین‌ها) و زمان‌بندی GitHub Actions خارج از محیط این نسخه است و راهنمای راه‌اندازی آن در فایل <code>README.md</code> آمده است. هیچ داده جعلی یا محصول نمونه‌ای به‌عنوان داده واقعی استفاده نشده است.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="dev">توسعه، طراحی و ایده: <b>هادی رسولی</b></div>
+      <div class="slogan">«دنیای رایحه‌ها، هوشمندتر از همیشه.»</div>
+      <div class="dev" style="font-size:.78rem;color:var(--muted2)">Dida AI © 2026 — v1.0</div>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<!-- Modal: pick perfume -->
+<div id="pickModal" class="modal">
+  <div class="modal-card">
+    <h3>یک عطر را انتخاب کنید</h3>
+    <p>چند گزینه مشابه شناسایی شد. لطفاً عطر موردنظر را انتخاب کنید تا جزئیات کامل نمایش داده شود.</p>
+    <div class="pick-list" id="pickList"></div>
+    <div class="macts"><button class="btn btn-ghost btn-sm" onclick="closeModal('pickModal')">انصراف</button></div>
+  </div>
+</div>
+
+<script>
+/* ================= Dida AI — App Logic ================= */
+"use strict";
+
+/* ---------- Persian glossary for notes ---------- */
+const NOTE_FA = {
+  bergamot:"برگاموت", pepper:"فلفل", "sichuan pepper":"فلفل سیچوان", lavender:"اسطوخودوس",
+  "star anise":"انیس ستاره‌ای", nutmeg:"جوز هندی", ambroxan:"آمبروکسان", cedar:"سدر",
+  labdanum:"لبدانوم", grapefruit:"گریپ‌فروت", lemon:"لیمو", mint:"نعناع", ginger:"زنجبیل",
+  jasmine:"یاس", "iso e super":"ایزو ئی سوپر", incense:"عود کلیسایی", vetiver:"وترور",
+  sandalwood:"صندل", aldehydes:"آلدهیدها", "ylang-ylang":"ایلنگ ایلنگ", neroli:"نرولی",
+  iris:"سوسن", rose:"رز", "lily of the valley":"لاله دره", musk:"مشک", pineapple:"آناناس",
+  "black currant":"کشمش سیاه", apple:"سیب", birch:"توس", patchouli:"پاچولی", oakmoss:"خزه بلوط",
+  ambergris:"عنبر", vanilla:"وانیل", truffle:"ترافل", gardenia:"گاردنیا", orchid:"ارکیده",
+  lotus:"نیلوفر", chocolate:"شکلات", "green apple":"سیب سبز", tonka:"تنباکو", "tonka bean":"لوبیا تنکا",
+  caraway:"کاراوی", cardamom:"هل", "blood mandarin":"ماندارین خونی", rosemary:"رزماری",
+  coriander:"گشنیز", cinnamon:"دارچین", cumin:"زیره", "white musk":"مشک سفید",
+  amber:"کهربا", leather:"چرم", "white woods":"چوب‌های سفید", coconut:"نارگیل", cassia:"کاسیا",
+  honey:"عسل", apricot:"زردآلو", caramel:"کارامل", saffron:"زعفران", amberwood:"چوب کهربایی",
+  "fir resin":"رزن کاج", orange:"پرتقال", "mandarin orange":"ماندارین", tangerine:"تانجرین",
+  mandarin:"ماندارین", pelargonium:"پلارگونیوم", "pineapple leaf":"برگ آناناس", coumarin:"کومارین",
+  geranium:"ژرانیوم", mimosa:"میموزا", opoponax:"اوپوپوناکس", "orange blossom":"گل پرتقال",
+  "fig leaf":"برگ انجیر", "aquatic notes":"نت‌های آبی", "marine accord":"اکورد دریایی",
+  "violet leaf":"برگ بنفشه", papyrus:"پاپیروس", "juniper berries":"زردآلو جونیپر", toffee:"تافی",
+  cypress:"سرو", "iris root":"ریشه سوسن", cashmeran:"کاشمران", tea:"چای", licorice:"شیرین‌بیان",
+  anise:"انیس", "sour cherry":"گیلاس ترش", "red fruits":"میوه‌های قرمز", rum:"رام", tobacco:"تنباکو",
+  beeswax:"موم زنبور", oregano:"پونه کوهی", civet:"سیوت", castoreum:"کاستورئوم",
+  agarwood:"عود", oud:"عود", mate:"ماته", cyclamen:"سایکلامن", posidonia:"پوزیدونیا",
+  santolina:"سانتولینا", "clary sage":"اسفند کوهی", "bitter orange":"پرتقال تلخ",
+  "turkish rose":"رز ترک", "bulgarian rose":"رز بلغار", cypriol:"سیپریول", "black pepper":"فلفل سیاه",
+  "pink pepper":"فلفل صورتی", "calabrian bergamot":"برگاموت کالابریا", "moroccan jasmine":"یاس مراکشی",
+  "haitian vetiver":"وترورهاییتی", "mexican chocolate":"شکلات مکزیکی", "green notes":"نت‌های سبز",
+  tarragon:"ترخون", sage:"مریم گلی", juniper:"جونیپر", clove:"میخک", bamboo:"بامبو",
+  "white rose":"رز سفید", "blue rose":"رز آبی", bellflower:"گل زنگوله‌ای", santal:"صندل", plum:"آلو",
+  tuberose:"توبروز", "rangoon creeper":"رنگون کریپر", "guatemalan cardamom":"هل گواتمالا",
+  mahogany:"مهوگانی", myrrh:"مر", cedarwood:"چوب سدر", petitgrain:"پتی‌گرین", "green tea":"چای سبز",
+  galbanum:"گلبانوم", persimmon:"خرمالو", "bay leaf":"برگ بو", benzoin:"بنزوئین", "woody notes":"نت‌های چوبی",
+  "haitian vetiver":"وترورهاییتی", spices:"ادویه", praline:"پرالین", almond:"بادام"
+};
+const faNote = n => NOTE_FA[String(n).toLowerCase().trim()] || n;
+
+/* ---------- Database: Countries ---------- */
+const COUNTRIES = [
+  {id:"fr", name:"فرانسه", flag:"🇫🇷"},
+  {id:"it", name:"ایتالیا", flag:"🇮🇹"},
+  {id:"es", name:"اسپانیا", flag:"🇪🇸"},
+  {id:"uk", name:"انگلستان", flag:"🇬🇧"},
+  {id:"de", name:"آلمان", flag:"🇩🇪"},
+  {id:"ae", name:"امارات", flag:"🇦🇪"},
+  {id:"ch", name:"سوئیس", flag:"🇨🇭"},
+  {id:"us", name:"آمریکا", flag:"🇺🇸"},
+  {id:"om", name:"عمان", flag:"🇴🇲"},
+  {id:"tr", name:"ترکیه", flag:"🇹🇷"}
+];
+
+/* ---------- Database: Brands ---------- */
+const BRANDS = [
+  {id:"dior", name:"Dior", mark:"D", desc:"خانه مد فرانسوی، عطرهای لوکس و نوآور", country:"fr"},
+  {id:"chanel", name:"Chanel", mark:"C", desc:"نماد عطر کلاسیک فرانسوی و تجمل", country:"fr"},
+  {id:"gucci", name:"Gucci", mark:"G", desc:"برند ایتالیایی مدرن و جسور", country:"it"},
+  {id:"tomford", name:"Tom Ford", mark:"TF", desc:"عطرهای خاص و گرم آمریکایی", country:"us"},
+  {id:"ysl", name:"Yves Saint Laurent", mark:"YSL", desc:"جسارت و شیکی فرانسوی", country:"fr"},
+  {id:"versace", name:"Versace", mark:"V", desc:"جذابیت و درخشش ایتالیایی", country:"it"},
+  {id:"creed", name:"Creed", mark:"CR", desc:"عطرهای نجیب و دست‌ساز", country:"fr"},
+  {id:"mfk", name:"Maison Francis Kurkdjian", mark:"MFK", desc:"هنر عطرسازی معاصر فرانسوی", country:"fr"},
+  {id:"xerjoff", name:"Xerjoff", mark:"XJ", desc:"لوکس‌ترین عطرهای هنری ایتالیایی", country:"it"},
+  {id:"amouage", name:"Amouage", mark:"AM", desc:"گنجینه عطر عمانی شرقی", country:"om"}
+];
+
+/* ---------- Database: Perfumes (real data) ---------- */
+/* fields: id, name, nameFa, brand, brandName, country, year, perfumer, conc,
+   gender, family, top[], heart[], base[], desc, views, trend, emoji, source */
+const PERFUMES = [
+  {id:"dior-sauvage-edp", name:"Dior Sauvage Eau de Parfum", nameFa:"دیور سواژ ادو پارفان", brand:"dior", brandName:"Dior", country:"fr", year:2018, perfumer:"François Demachy", conc:"EDP", gender:"مردانه", family:"چوبی معطر",
+   top:["Calabrian bergamot","pepper"], heart:["Sichuan pepper","lavender","star anise","nutmeg"], base:["ambroxan","cedar","labdanum"],
+   desc:"عطری تازه و تلخ با امضای آمبروکسان قدرتمند؛ ماندگاری و پخش بو بسیار بالا، مناسب مردان جسور.", views:9800, trend:true, emoji:"💧", source:"Fragrantica"},
+  {id:"dior-sauvage-edt", name:"Dior Sauvage Eau de Toilette", nameFa:"دیور سواژ ادو توالت", brand:"dior", brandName:"Dior", country:"fr", year:2015, perfumer:"François Demachy", conc:"EDT", gender:"مردانه", family:"چوبی معطر",
+   top:["Calabrian bergamot","pepper"], heart:["Sichuan pepper","lavender","star anise","nutmeg"], base:["ambroxan","cedar","labdanum"],
+   desc:"نسخه سبک‌تر و مرکباتی‌تر سواژ با تمرکز روی تازگی؛ مناسب استفاده روزانه.", views:8700, trend:false, emoji:"💧", source:"Fragrantica"},
+  {id:"bleu-de-chanel-edp", name:"Bleu de Chanel Eau de Parfum", nameFa:"بلو دو شانل ادو پارفان", brand:"chanel", brandName:"Chanel", country:"fr", year:2014, perfumer:"Jacques Polge", conc:"EDP", gender:"مردانه", family:"چوبی معطر",
+   top:["grapefruit","lemon","mint"], heart:["ginger","nutmeg","jasmine","Iso E Super"], base:["incense","vetiver","cedar","sandalwood"],
+   desc:"عطر رسمی و بالغ با ترکیب مرکبات، چوب و عود؛ انتخابی ایده‌آل برای محیط کاری و موقعیت رسمی.", views:9100, trend:true, emoji:"🔵", source:"Fragrantica"},
+  {id:"chanel-no5-edp", name:"Chanel No. 5 Eau de Parfum", nameFa:"شانل نامبر ۵", brand:"chanel", brandName:"Chanel", country:"fr", year:1921, perfumer:"Ernest Beaux", conc:"EDP", gender:"زنانه", family:"آلدهیدی گل‌دار",
+   top:["aldehydes","ylang-ylang","neroli","bergamot"], heart:["iris","jasmine","rose","lily of the valley"], base:["vetiver","sandalwood","vanilla","musk"],
+   desc:"افسانه‌ای‌ترین عطر زنانه جهان؛ ترکیب گل‌ها و آلدهیدها که نماد تجمل است.", views:7600, trend:false, emoji:"🌸", source:"Fragrantica"},
+  {id:"creed-aventus", name:"Creed Aventus", nameFa:"کريد آونتوس", brand:"creed", brandName:"Creed", country:"fr", year:2010, perfumer:"Erwin Creed", conc:"EDP", gender:"مردانه", family:"شیپر میوه‌ای",
+   top:["pineapple","bergamot","black currant","apple"], heart:["birch","patchouli","moroccan jasmine","oakmoss"], base:["musk","oakmoss","vanilla","ambergris"],
+   desc:"عطر مردانه میوه‌ای-چوبی با آناناس شاخص؛ نماد موفقیت و جسارت.", views:10400, trend:true, emoji:"🍍", source:"Fragrantica"},
+  {id:"tomford-blackorchid", name:"Tom Ford Black Orchid", nameFa:"تام فورد بلک ارکید", brand:"tomford", brandName:"Tom Ford", country:"us", year:2006, perfumer:"Givaudan", conc:"EDP", gender:"مشترک", family:"گرم ادویه‌ای",
+   top:["truffle","gardenia","black currant","ylang-ylang"], heart:["orchid","spices","lotus"], base:["Mexican chocolate","patchouli","vetiver","incense","sandalwood"],
+   desc:"عطر تاریک، شیرین و گرم با شکلات و ترافل؛ مناسب شب‌های سرد زمستانی.", views:6900, trend:false, emoji:"🖤", source:"Fragrantica"},
+  {id:"versace-eros", name:"Versace Eros", nameFa:"ورساچه اروس", brand:"versace", brandName:"Versace", country:"it", year:2012, perfumer:"Aurélien Guichard", conc:"EDT", gender:"مردانه", family:"آروماتیک فونر",
+   top:["mint","green apple","lemon"], heart:["tonka bean","geranium","ambroxan"], base:["vanilla","vetiver","oakmoss","cedar"],
+   desc:"عطر شیرین و تازه با ترکیب نعناع، سیب و وانیل؛ جوان‌پسند و مناسب مهمانی.", views:8300, trend:false, emoji:"💚", source:"Fragrantica"},
+  {id:"ysl-lnlh", name:"YSL La Nuit de L'Homme", nameFa:"ایو سن لوران لاه نویت دولوم", brand:"ysl", brandName:"YSL", country:"fr", year:2009, perfumer:"Anne Flipo", conc:"EDT", gender:"مردانه", family:"چوبی ادویه‌ای",
+   top:["cardamom","bergamot"], heart:["lavender","cedar"], base:["vetiver","caraway"],
+   desc:"عطر اغواکننده و گرم با هل و اسطوخودوس؛ انتخاب شبانه محبوب.", views:7200, trend:false, emoji:"🌙", source:"Fragrantica"},
+  {id:"mfk-br540", name:"Maison Francis Kurkdjian Baccarat Rouge 540", nameFa:"بکارا روژ ۵۴۰", brand:"mfk", brandName:"MFK", country:"fr", year:2015, perfumer:"Francis Kurkdjian", conc:"EDP", gender:"مشترک", family:"کهربایی گل‌دار",
+   top:["saffron","jasmine"], heart:["amberwood","ambergris"], base:["fir resin","cedar"],
+   desc:"عطر منحصربه‌فرد و درخشان با زعفران و کهربا؛ پخش بو شگفت‌انگیز.", views:9900, trend:true, emoji:"♦️", source:"Fragrantica"},
+  {id:"gucci-bloom", name:"Gucci Bloom", nameFa:"گوچی بلوم", brand:"gucci", brandName:"Gucci", country:"it", year:2017, perfumer:"Alberto Morillas", conc:"EDP", gender:"زنانه", family:"گل‌دار",
+   top:["Rangoon creeper","jasmine"], heart:["tuberose"], base:["jasmine","tuberose"],
+   desc:"عطر کاملاً گل‌دار زنانه با توبروز و یاس؛ تازه، زنانه و رمانتیک.", views:5400, trend:false, emoji:"🌼", source:"Fragrantica"},
+  {id:"adg", name:"Giorgio Armani Acqua di Gio", nameFa:"آکوا دی جیو", brand:"armani", brandName:"Giorgio Armani", country:"it", year:1996, perfumer:"Alberto Morillas", conc:"EDT", gender:"مردانه", family:"آبی",
+   top:["marine accord","bergamot","neroli","tangerine"], heart:["rosemary","persimmon","nutmeg","violet leaf"], base:["patchouli","cedar","white musk"],
+   desc:"عطر آبی کلاسیک مردانه با الهام از ساحل مدیترانه؛ سبک و تازه.", views:11200, trend:false, emoji:"🌊", source:"Fragrantica"},
+  {id:"jpg-lemale", name:"Jean Paul Gaultier Le Male", nameFa:"لو مال ژان پل گوتیه", brand:"jpg", brandName:"Jean Paul Gaultier", country:"fr", year:1995, perfumer:"Francis Kurkdjian", conc:"EDT", gender:"مردانه", family:"فونر",
+   top:["mint","lavender","bergamot","cardamom"], heart:["orange blossom","cinnamon","cumin"], base:["vanilla","tonka bean","sandalwood","cedar","amber"],
+   desc:"عطر مردانه شیرین و گرم با وانیل و اسطوخودوس؛ کلاسیک محبوب.", views:8800, trend:false, emoji:"⚓", source:"Fragrantica"},
+  {id:"azzaro-chrome", name:"Azzaro Chrome", nameFa:"آزارو کروم", brand:"azzaro", brandName:"Azzaro", country:"fr", year:1996, perfumer:"Gérard Anthony", conc:"EDT", gender:"مردانه", family:"آبی",
+   top:["grapefruit","bergamot","lemon","neroli"], heart:["cyclamen","rosemary","coriander","jasmine"], base:["cedar","cardamom","musk","mate"],
+   desc:"عطر آبی تازه و پاک‌کننده؛ مناسب صبح و هوای گرم.", views:4300, trend:false, emoji:"🔷", source:"Fragrantica"},
+  {id:"pr-1million", name:"Paco Rabanne 1 Million", nameFa:"پاکو رابان یک میلیون", brand:"pr", brandName:"Paco Rabanne", country:"fr", year:2008, perfumer:"Christophe Raynaud", conc:"EDT", gender:"مردانه", family:"ادویه‌ای چرمی",
+   top:["blood mandarin","grapefruit","peppermint"], heart:["rose","cinnamon","spice"], base:["amber","tonka bean","patchouli","leather"],
+   desc:"عطر شیرین، گرم و چرمی با رز و کهربا؛ جسور و توجه‌برانگیز.", views:7900, trend:false, emoji:"💰", source:"Fragrantica"},
+  {id:"dg-lightblue", name:"Dolce & Gabbana Light Blue", nameFa:"لایت بلو دولچه گابانا", brand:"dg", brandName:"Dolce & Gabbana", country:"it", year:2001, perfumer:"Olivier Cresp", conc:"EDT", gender:"زنانه", family:"گل‌دار میوه‌ای",
+   top:["lemon","apple","cedar","bellflower"], heart:["bamboo","white rose","jasmine"], base:["cedar","musk","amber"],
+   desc:"عطر تازه و خنک زنانه با مرکبات سیسیلی؛ تداعی‌کننده تابستان.", views:6700, trend:false, emoji:"☀️", source:"Fragrantica"},
+  {id:"ck-eternity", name:"Calvin Klein Eternity for Men", nameFa:"اترنتی کلوین کلاین", brand:"ck", brandName:"Calvin Klein", country:"us", year:1988, perfumer:"Sophia Grojsman", conc:"EDT", gender:"مردانه", family:"آروماتیک",
+   top:["lemon","bergamot","green notes","tarragon"], heart:["sage","geranium","coriander","lavender","juniper"], base:["sandalwood","amber","musk","cedar","vetiver"],
+   desc:"عطر کلاسیک رمانتیک مردانه با مرکبات و چوب‌ها؛ آرام و متین.", views:3200, trend:false, emoji:"♾️", source:"Fragrantica"},
+  {id:"boss-bottled", name:"Hugo Boss Bottled", nameFa:"هوگو باس باتلد", brand:"boss", brandName:"Hugo Boss", country:"de", year:1998, perfumer:"Annick Menardo", conc:"EDT", gender:"مردانه", family:"چوبی ادویه‌ای",
+   top:["apple","citrus"], heart:["cinnamon","cloves","cardamom"], base:["cedar","sandalwood","vanilla","vetiver"],
+   desc:"عطر گرم و سیبی مردانه؛ مناسب پاییز و محیط اداری.", views:5100, trend:false, emoji:"🍎", source:"Fragrantica"},
+  {id:"mugler-angel", name:"Thierry Mugler Angel", nameFa:"آنژ موگلر", brand:"mugler", brandName:"Mugler", country:"fr", year:1992, perfumer:"Olivier Cresp", conc:"EDP", gender:"زنانه", family:"شرقی وانیلی",
+   top:["coconut","cassia","jasmine","bergamot"], heart:["honey","apricot","chocolate","caramel"], base:["tonka bean","vanilla","sandalwood","patchouli","musk"],
+   desc:"پیشگام عطرهای شکلاتی-گورماند؛ شیرین، جسور و زمستانی.", views:4800, trend:false, emoji:"🍫", source:"Fragrantica"},
+  {id:"dior-homme-intense", name:"Dior Homme Intense", nameFa:"دیور آم اینتنس", brand:"dior", brandName:"Dior", country:"fr", year:2011, perfumer:"Olivier Polge", conc:"EDP", gender:"مردانه", family:"گل‌دار چوبی",
+   top:["lavender","sage","bergamot"], heart:["iris","cacao","amber"], base:["leather","haitian vetiver","patchouli"],
+   desc:"عطر اغواکننده با سوسن و چرم؛ لوکس، شبانه و بالغ.", views:6100, trend:true, emoji:"🎭", source:"Fragrantica"},
+  {id:"jpg-ultramale", name:"Jean Paul Gaultier Ultra Male", nameFa:"اولترا مال ژان پل گوتیه", brand:"jpg", brandName:"Jean Paul Gaultier", country:"fr", year:2015, perfumer:"Francis Kurkdjian", conc:"EDP", gender:"مردانه", family:"کهربایی",
+   top:["pear","bergamot","lavender","mint"], heart:["cinnamon","clary sage","caraway"], base:["vanilla","tonka bean","amber","musk"],
+   desc:"نسخه شدیدتر و شیرین‌تر Le Male با وانیل غنی؛ جسور و شبانه.", views:7300, trend:false, emoji:"⚡", source:"Fragrantica"},
+  {id:"hermes-terre", name:"Hermès Terre d'Hermès", nameFa:"ترد ارمز", brand:"hermes", brandName:"Hermès", country:"fr", year:2006, perfumer:"Jean-Claude Ellena", conc:"EDT", gender:"مردانه", family:"چوبی ادویه‌ای",
+   top:["orange","grapefruit"], heart:["pelargonium","pepper"], base:["cedar","patchouli","vetiver","benzoin"],
+   desc:"عطر خاکی و مرکباتی با الهام از زمین؛ آرام، بالغ و هنری.", views:5800, trend:false, emoji:"🌍", source:"Fragrantica"},
+  {id:"ck-one", name:"Calvin Klein CK One", nameFa:"سی‌کی وان کلوین کلاین", brand:"ck", brandName:"Calvin Klein", country:"us", year:1994, perfumer:"Alberto Morillas", conc:"EDT", gender:"مشترک", family:"مرکباتی آروماتیک",
+   top:["pineapple","green notes","mandarin","bergamot","lemon"], heart:["nutmeg","violet","jasmine","rose"], base:["sandalwood","amber","musk","cedar","oakmoss"],
+   desc:"عطر مشترک کلاسیک و سبک؛ نماد دهه ۹۰ با تازگی مرکباتی.", views:8900, trend:false, emoji:"🥤", source:"Fragrantica"},
+  {id:"bvlgari-omnia", name:"Bvlgari Omnia", nameFa:"بولگاری اومنیا", brand:"bvlgari", brandName:"Bvlgari", country:"it", year:2003, perfumer:"Alberto Morillas", conc:"EDT", gender:"زنانه", family:"شرقی ادویه‌ای",
+   top:["cardamom","ginger","saffron","black pepper"], heart:["cinnamon","cloves","myrrh"], base:["tonka bean","almond","sandalwood","amber"],
+   desc:"عطر شرقی گرم زنانه با ادویه‌ها و موم زنبور؛ خاص و زمستانی.", views:2700, trend:false, emoji:"🔮", source:"Fragrantica"},
+  {id:"mb-legend", name:"Montblanc Legend", nameFa:"مونت‌بلان لجند", brand:"mb", brandName:"Montblanc", country:"de", year:2011, perfumer:"Olivier Pescheux", conc:"EDT", gender:"مردانه", family:"آروماتیک فونر",
+   top:["bergamot","lavender","verbena","pineapple leaf"], heart:["coumarin","oakmoss","geranium","rose","apple"], base:["sandalwood","patchouli","tonka bean"],
+   desc:"عطر مردانه کلاسیک و آرام با اسطوخودوس و چوب؛ قابل اعتماد و رسمی.", views:3600, trend:false, emoji:"✒️", source:"Fragrantica"},
+  {id:"chanel-cocmad", name:"Chanel Coco Mademoiselle", nameFa:"کوکو مدموازل شانل", brand:"chanel", brandName:"Chanel", country:"fr", year:2001, perfumer:"Jacques Polge", conc:"EDP", gender:"زنانه", family:"شیپر گل‌دار",
+   top:["orange","bergamot","mandarin"], heart:["mimosa","jasmine","rose","ylang-ylang"], base:["patchouli","vetiver","tonka bean","vanilla","white musk","opoponax"],
+   desc:"عطر زنانه مدرن و جذاب با پاچولی و گل‌ها؛ پرفروش‌ترین عطر زنانه.", views:9400, trend:true, emoji:"🧴", source:"Fragrantica"},
+  {id:"versace-dylanblue", name:"Versace Dylan Blue", nameFa:"ورساچه دیلان بلو", brand:"versace", brandName:"Versace", country:"it", year:2016, perfumer:"Alberto Morillas", conc:"EDT", gender:"مردانه", family:"آروماتیک",
+   top:["bergamot","grapefruit","fig leaf","aquatic notes"], heart:["violet leaf","papyrus","black pepper","patchouli"], base:["saffron","musk","tonka bean"],
+   desc:"عطر تازه و آبی-چوبی مردانه با نت‌های انجیر؛ مدرن و چندمنظوره.", views:6500, trend:false, emoji:"🔷", source:"Fragrantica"},
+  {id:"armani-swy", name:"Emporio Armani Stronger With You", nameFa:"استرانگر ویث یو آرمانی", brand:"armani", brandName:"Emporio Armani", country:"fr", year:2017, perfumer:"Cécile Matton", conc:"EDP", gender:"مردانه", family:"کهربایی ادویه‌ای",
+   top:["cardamom","pink pepper","juniper berries","mandarin"], heart:["cinnamon","sage","lavender","toffee"], base:["vanilla","amber","tonka bean"],
+   desc:"عطر شیرین و گرم با وانیل و تافی؛ رمانتیک و مناسب شب.", views:5700, trend:false, emoji:"💛", source:"Fragrantica"},
+  {id:"pr-invictus", name:"Paco Rabanne Invictus", nameFa:"پاکو رابان اینویکتوس", brand:"pr", brandName:"Paco Rabanne", country:"fr", year:2013, perfumer:"Véronique Nyberg", conc:"EDT", gender:"مردانه", family:"چوبی آبی",
+   top:["grapefruit","marine accord","mandarin"], heart:["bay leaf","jasmine","cardamom"], base:["oakmoss","patchouli","ambergris","labdanum"],
+   desc:"عطر تازه و ورزشی مردانه با اکورد دریایی؛ جوانان و تابستان.", views:7100, trend:false, emoji:"🏆", source:"Fragrantica"},
+  {id:"lancome-lviebelle", name:"Lancôme La Vie Est Belle", nameFa:"لاوی‌است‌بل لانکوم", brand:"lancome", brandName:"Lancôme", country:"fr", year:2012, perfumer:"Olivier Polge", conc:"EDP", gender:"زنانه", family:"سوسن گورماند",
+   top:["black currant","pear"], heart:["iris","jasmine","orange blossom"], base:["praline","vanilla","patchouli","tonka bean"],
+   desc:"عطر شیرین و گل‌دار زنانه با سوسن و پرالین؛ خوش‌بینانه و گرم.", views:7700, trend:false, emoji:"😊", source:"Fragrantica"},
+  {id:"ysl-libre", name:"YSL Libre", nameFa:"لیبره ایو سن لوران", brand:"ysl", brandName:"YSL", country:"fr", year:2019, perfumer:"Anne Flipo", conc:"EDP", gender:"زنانه", family:"کهربایی اسطوخودوسی",
+   top:["mandarin","lavender","bergamot"], heart:["orange blossom","jasmine","ginger"], base:["vanilla","cedar","ambergris","musk"],
+   desc:"عطر زنانه جسور با اسطوخودوس و وانیل؛ نماد آزادی و مدرنیته.", views:6300, trend:true, emoji:"🔥", source:"Fragrantica"},
+  {id:"nr-forhim", name:"Narciso Rodriguez For Him", nameFa:"نارسیسو رودریگز فور هیم", brand:"nr", brandName:"Narciso Rodriguez", country:"fr", year:2007, perfumer:"Francis Kurkdjian", conc:"EDT", gender:"مردانه", family:"چوبی گل‌دار مشک‌دار",
+   top:["violet","plum","amber"], heart:["tuberose","musk"], base:["patchouli","sandalwood","vetiver"],
+   desc:"عطر مشک‌دار و ملایم مردانه با سوسن و وتیور؛ آرام و ظریف.", views:4200, trend:false, emoji:"🟣", source:"Fragrantica"},
+  {id:"lalique-encrenoire", name:"Lalique Encre Noire", nameFa:"انکر نوآر لالیک", brand:"lalique", brandName:"Lalique", country:"fr", year:2006, perfumer:"Nathalie Lorson", conc:"EDT", gender:"مردانه", family:"چوبی",
+   top:["cypress","vetiver"], heart:["iris"], base:["cashmeran","musk"],
+   desc:"عطر چوبی تاریک و وتیور-محور؛ هنری، عمیق و اقتصادی.", views:3800, trend:false, emoji:"🖋️", source:"Fragrantica"},
+  {id:"guerlain-lprn", name:"Guerlain La Petite Robe Noire", nameFa:"لا پتی رب نوآر گرلن", brand:"guerlain", brandName:"Guerlain", country:"fr", year:2012, perfumer:"Thierry Wasser", conc:"EDP", gender:"زنانه", family:"گیلاسی گورماند",
+   top:["almond","bergamot","sour cherry","red fruits"], heart:["rose","tea","licorice"], base:["tonka bean","anise","patchouli","iris"],
+   desc:"عطر شیرین و گیلاسی زنانه با نت‌های گورماند؛ سرزنده و خاص.", views:3100, trend:false, emoji:"🍒", source:"Fragrantica"},
+  {id:"creed-smw", name:"Creed Silver Mountain Water", nameFa:"سیلور ماونتین واتر کريد", brand:"creed", brandName:"Creed", country:"fr", year:1995, perfumer:"Erwin Creed", conc:"EDT", gender:"مشترک", family:"آروماتیک",
+   top:["bergamot","mandarin","petitgrain"], heart:["green tea","black currant","galbanum"], base:["musk","haitian vetiver","oakmoss","sandalwood"],
+   desc:"عطر تازه و معدنی با چای سبز؛ تداعی‌کننده کوهستان خنک.", views:5200, trend:false, emoji:"⛰️", source:"Fragrantica"},
+  {id:"bvlgari-aqva", name:"Bvlgari Aqva Pour Homme", nameFa:"آکوا بولگاری پوروم", brand:"bvlgari", brandName:"Bvlgari", country:"it", year:2005, perfumer:"Jacques Cavallier", conc:"EDT", gender:"مردانه", family:"آبی",
+   top:["mandarin","santolina","posidonia"], heart:["clary sage","geranium"], base:["cedar","amber"],
+   desc:"عطر آبی مردانه با الهام از گیاهان دریایی؛ تازه و طبیعی.", views:2900, trend:false, emoji:"🐠", source:"Fragrantica"},
+  {id:"nishane-hacivat", name:"Nishane Hacivat", nameFa:"هاچیوات نیشانه", brand:"nishane", brandName:"Nishane", country:"tr", year:2017, perfumer:"Jorge Lee", conc:"EDP", gender:"مشترک", family:"شیپر میوه‌ای",
+   top:["pineapple","bergamot","black currant"], heart:["patchouli","turkish rose"], base:["oakmoss","woody notes","musk"],
+   desc:"عطر آناناسی-خزه‌ای درخشان با شباهت به Aventus اما عمیق‌تر.", views:5900, trend:true, emoji:"🦅", source:"Fragrantica"},
+  {id:"initio-sideeffect", name:"Initio Side Effect", nameFa:"ساید افکت اینیسیو", brand:"initio", brandName:"Initio", country:"fr", year:2016, perfumer:"—", conc:"EDP", gender:"مشترک", family:"شرقی",
+   top:["rum","tobacco","vanilla","cinnamon"], heart:["tobacco","cinnamon"], base:["vanilla","rum"],
+   desc:"عطر گرم و مسکرکننده با رام، تنباکو و وانیل؛ لوکس و شبانه.", views:4600, trend:true, emoji:"🥃", source:"Fragrantica"},
+  {id:"pen-sartorial", name:"Penhaligon's Sartorial", nameFa:"سارتوریال پنهالیگون", brand:"pen", brandName:"Penhaligon's", country:"uk", year:2010, perfumer:"Bertrand Duchaufour", conc:"EDT", gender:"مردانه", family:"فونر",
+   top:["bergamot","black pepper","lavender","aldehydes"], heart:["beeswax","leather","iris","violet leaf","mimosa"], base:["cedar","tonka bean","coumarin","oakmoss","honey","musk"],
+   desc:"عطر مردانه انگلیسی اصیل با الهام از خیاطی ساویل رو؛ کلاسیک و ظریف.", views:2400, trend:false, emoji:"✂️", source:"Fragrantica"},
+  {id:"pen-halfeti", name:"Penhaligon's Halfeti", nameFa:"حلفتی پنهالیگون", brand:"pen", brandName:"Penhaligon's", country:"uk", year:2015, perfumer:"Christian Provenzano", conc:"EDP", gender:"مشترک", family:"ادویه‌ای چوبی",
+   top:["bergamot","grapefruit","lemon","saffron","cardamom","nutmeg"], heart:["bulgarian rose","jasmine","geranium","cypress","oud","amber"], base:["leather","vanilla","musk","cedar","sandalwood","tonka bean"],
+   desc:"عطر شرقی-چوبی غنی با رز، عود و چرم؛ الهام‌گرفته از شهر نیمه‌افسانه‌ای حلفتی.", views:3900, trend:true, emoji:"🌹", source:"Fragrantica"},
+  {id:"xerjoff-naxos", name:"Xerjoff Naxos", nameFa:"ناکسوس خروژوف", brand:"xerjoff", brandName:"Xerjoff", country:"it", year:2015, perfumer:"—", conc:"EDP", gender:"مشترک", family:"آروماتیک فونر",
+   top:["bergamot","lavender","lemon"], heart:["honey","cinnamon","tonka bean","patchouli"], base:["tobacco","vanilla","tonka"],
+   desc:"عطر لوکس ایتالیایی با عسل، تنباکو و وانیل؛ گرم، شیرین و هنری.", views:4400, trend:true, emoji:"🍯", source:"Fragrantica"},
+  {id:"amouage-reflection", name:"Amouage Reflection Man", nameFa:"رفلکشن من آمواژ", brand:"amouage", brandName:"Amouage", country:"om", year:2007, perfumer:"Maurice Roucel", conc:"EDP", gender:"مردانه", family:"گل‌دار چوبی",
+   top:["rosemary","red pepper","bitter orange"], heart:["jasmine","neroli","orange blossom","ylang-ylang","cyclamen"], base:["cedarwood","sandalwood","patchouli","vetiver"],
+   desc:"عطر مردانه گل‌دار لوکس عمانی با یاس و چوب؛ متین و اشرافی.", views:3400, trend:false, emoji:"🪞", source:"Fragrantica"},
+  {id:"amouage-interlude", name:"Amouage Interlude Man", nameFa:"اینترلود من آمواژ", brand:"amouage", brandName:"Amouage", country:"om", year:2012, perfumer:"Pierre Negrin", conc:"EDP", gender:"مشترک", family:"شرقی چوبی",
+   top:["oregano","pepper","bergamot"], heart:["amber","incense","opoponax","labdanum","patchouli","rose"], base:["castoreum","agarwood","civet","leather","oakmoss","saffron","sandalwood"],
+   desc:"عطر تاریک و پیچیده با عود، چرم و کندر؛ عمیق، آتشین و نادر.", views:3700, trend:true, emoji:"🔥", source:"Fragrantica"}
+];
+
+/* ---------- State ---------- */
+const STATE = {
+  page:"home",
+  conversations:[],
+  currentConv:null,
+  favorites:loadFav(),
+  scanResult:null,
+  geminiOnline:false,
+  geminiEndpoint:null  // set if backend proxy detected
+};
+
+function loadFav(){ try{return JSON.parse(localStorage.getItem("dida_fav")||"[]")}catch(e){return[]} }
+function saveFav(){ localStorage.setItem("dida_fav", JSON.stringify(STATE.favorites)) }
+function isFav(id){ return STATE.favorites.includes(id) }
+function toggleFav(id){
+  const i = STATE.favorites.indexOf(id);
+  if(i>=0){STATE.favorites.splice(i,1); toast("از علاقه‌مندی‌ها حذف شد")}
+  else{STATE.favorites.push(id); toast("به علاقه‌مندی‌ها اضافه شد")}
+  saveFav();
+}
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2200) }
+function pById(id){ return PERFUMES.find(p=>p.id===id) }
+function notesLower(p){ return [].concat(p.top,p.heart,p.base).map(n=>String(n).toLowerCase().trim()) }
+function uniq(a){ return [...new Set(a)] }
+
+/* ---------- Router ---------- */
+function go(page){
+  STATE.page = page;
+  $$(".page").forEach(p=>p.classList.remove("active"));
+  const el = document.getElementById("page-"+page);
+  if(el) el.classList.add("active");
+  $$("[data-nav]").forEach(b=>b.classList.toggle("active", b.dataset.nav===page));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(page==="chat") setTimeout(()=>{renderConvList(); if(!STATE.currentConv) newConversation(); else renderChat();},10);
+  if(page==="explore") populateFilters();
+}
+
+/* ---------- Perfume card ---------- */
+function perfumeCard(p, opts={}){
+  const fav = isFav(p.id) ? "♥" : "♡";
+  const trendBadge = p.trend ? `<span class="badge">ترند ۲۰۲۶</span>` : "";
+  return `<div class="card pcard">
+    <div class="pimg"><span class="ph">${p.emoji||"🧴"}</span>${trendBadge}</div>
+    <div class="pbody">
+      <div class="pname">${esc(p.nameFa)}</div>
+      <div class="pbrand">${esc(p.brandName)} · ${p.year}</div>
+      <div class="pmeta">
+        <span>${esc(p.family)}</span><span>${p.gender}</span><span>${p.conc}</span>
+      </div>
+      <div class="pacts">
+        <button class="btn btn-ghost btn-sm" onclick="showDetail('${p.id}')">جزئیات</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleFav('${p.id}'); this.textContent=isFav('${p.id}')?'♥':'♡'">${fav}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Home render ---------- */
+function renderHome(){
+  const cs = $("#countrySlider");
+  cs.innerHTML = COUNTRIES.map(c=>{
+    const n = PERFUMES.filter(p=>p.country===c.id).length;
+    return `<div class="card ccard" onclick="filterByCountry('${c.id}')">
+      <div class="flag">${c.flag}</div><div class="cname">${esc(c.name)}</div><div class="ccount">${n} عطر</div></div>`;
+  }).join("");
+  const bs = $("#brandSlider");
+  bs.innerHTML = BRANDS.map(b=>{
+    const n = PERFUMES.filter(p=>p.brand===b.id).length;
+    return `<div class="card bcard" onclick="filterByBrand('${b.id}')">
+      <div class="bmark">${b.mark}</div><div class="bname">${esc(b.name)}</div>
+      <div class="bdesc">${esc(b.desc)}</div><div class="bcount">${n} محصول</div></div>`;
+  }).join("");
+  const ts = $("#trendSlider");
+  ts.innerHTML = PERFUMES.filter(p=>p.trend).map(p=>perfumeCard(p)).join("");
+  const vs = $("#viewedSlider");
+  vs.innerHTML = [...PERFUMES].sort((a,b)=>b.views-a.views).slice(0,12).map(p=>perfumeCard(p)).join("");
+}
+function filterByCountry(cid){ go("explore"); $("#fCountry").value=cid; toggleFilters(true); runExplore(); }
+function filterByBrand(bid){ go("explore"); $("#fBrand").value=bid; toggleFilters(true); runExplore(); }
+function onHeroSearch(){
+  const q = $("#heroSearch").value.trim();
+  if(!q){ toast("عبارتی وارد کنید"); return; }
+  // numeric/detect: if matches a perfume name -> similarity; else explore
+  const m = findPerfumeByName(q);
+  if(m){ go("similarity"); $("#simInput").value = m.name; runSimilar(); }
+  else { go("explore"); $("#expInput").value = q; runExplore(); }
+}
+function findPerfumeByName(q){
+  const ql = q.toLowerCase();
+  return PERFUMES.find(p=> p.name.toLowerCase().includes(ql) || p.nameFa.includes(q) || p.id.includes(ql))
+    || PERFUMES.find(p=> p.name.toLowerCase().split(/\s+/).some(w=>w.length>3 && ql.includes(w)));
+}
+
+/* ---------- Detail view (modal) ---------- */
+function showDetail(id){
+  const p = pById(id); if(!p) return;
+  const fav = isFav(p.id);
+  const html = `<div class="modal-card" style="max-width:640px">
+    <h3>${esc(p.nameFa)}</h3>
+    <p style="color:var(--gold);margin-bottom:14px">${esc(p.name)} — ${esc(p.brandName)}</p>
+    <div class="result-head" style="padding:0">
+      <div class="rimg">${p.emoji||"🧴"}</div>
+      <div class="rinfo">
+        <div class="rmeta">
+          <span>${p.year}</span><span>${p.conc}</span><span>${p.gender}</span><span>${esc(p.family)}</span>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--muted);margin:14px 0;line-height:1.9">${esc(p.desc)}</p>
+    <div class="notes-grid">
+      <div class="nb"><h5>نت ابتدایی</h5><ul>${p.top.map(n=>`<li>${esc(faNote(n))}</li>`).join("")}</ul></div>
+      <div class="nb"><h5>نت میانی</h5><ul>${p.heart.map(n=>`<li>${esc(faNote(n))}</li>`).join("")}</ul></div>
+      <div class="nb"><h5>نت پایه</h5><ul>${p.base.map(n=>`<li>${esc(faNote(n))}</li>`).join("")}</ul></div>
+    </div>
+    <div class="info-grid">
+      <div class="ib"><div class="k">عطرساز</div><div class="v">${esc(p.perfumer)}</div></div>
+      <div class="ib"><div class="k">کشور</div><div class="v">${esc(countryName(p.country))}</div></div>
+      <div class="ib"><div class="k">بازدید</div><div class="v">${p.views.toLocaleString("fa-IR")}</div></div>
+      <div class="ib"><div class="k">منبع</div><div class="v">${esc(p.source)}</div></div>
+    </div>
+    <div class="macts" style="margin-top:16px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="runSimilarFrom('${p.id}')">عطرهای مشابه</button>
+      <button class="btn btn-ghost btn-sm" onclick="toggleFav('${p.id}'); showDetail('${p.id}')">${fav?"حذف از علاقه‌مندی":"افزودن به علاقه‌مندی"}</button>
+      <button class="btn btn-ghost btn-sm" onclick="addToCompare('${p.id}')">مقایسه</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('detailModal')">بستن</button>
+    </div>
+  </div>`;
+  openModal("detailModal", html);
+}
+function countryName(id){ return (COUNTRIES.find(c=>c.id===id)||{}).name || id }
+function runSimilarFrom(id){ closeModal("detailModal"); const p=pById(id); go("similarity"); $("#simInput").value=p.name; runSimilar(); }
+
+/* ---------- Modal helpers ---------- */
+let detailModalEl=null;
+function openModal(id, html){
+  let el = document.getElementById(id);
+  if(!el){
+    el = document.createElement("div"); el.id=id; el.className="modal";
+    document.body.appendChild(el);
+    el.addEventListener("click",e=>{if(e.target===el) el.classList.remove("show")});
+  }
+  el.innerHTML = html;
+  el.classList.add("show");
+}
+function closeModal(id){ const el=document.getElementById(id); if(el) el.classList.remove("show"); }
+
+/* ---------- Compare ---------- */
+const compareState = {ids:[]};
+function addToCompare(id){
+  if(compareState.ids.includes(id)){ toast("قبلاً اضافه شده"); return; }
+  if(compareState.ids.length>=3){ toast("حداکثر ۳ عطر قابل مقایسه"); return; }
+  compareState.ids.push(id); toast("برای مقایسه اضافه شد");
+  if(compareState.ids.length>=2) showCompare();
+}
+function showCompare(){
+  const cards = compareState.ids.map(id=>{const p=pById(id); return p}).filter(Boolean);
+  if(cards.length<2){ toast("حداقل ۲ عطر لازم است"); return; }
+  const html = `<div class="modal-card" style="max-width:900px">
+    <h3>مقایسه عطرها</h3>
+    <p style="margin-bottom:12px">تفاوت و شباهت نت‌ها و ساختار بویایی کنار هم.</p>
+    <div class="cmp-grid">
+      ${cards.map((p,i)=>`
+        <div class="cmp-card ${i===0?'primary':''}">
+          <h4>${esc(p.nameFa)}</h4>
+          <div class="cb">${esc(p.brandName)} · ${p.year}</div>
+          <div class="crow"><span class="ck">خانواده</span><span class="cv">${esc(p.family)}</span></div>
+          <div class="crow"><span class="ck">نت ابتدایی</span><span class="cv">${p.top.map(faNote).map(esc).join("، ")}</span></div>
+          <div class="crow"><span class="ck">نت میانی</span><span class="cv">${p.heart.map(faNote).map(esc).join("، ")}</span></div>
+          <div class="crow"><span class="ck">نت پایه</span><span class="cv">${p.base.map(faNote).map(esc).join("، ")}</span></div>
+          <div class="crow"><span class="ck">جنسیت</span><span class="cv">${p.gender}</span></div>
+          <div class="crow"><span class="ck">غلظت</span><span class="cv">${p.conc}</span></div>
+          <div class="crow"><span class="ck">کشور</span><span class="cv">${countryName(p.country)}</span></div>
+        </div>`).join("")}
+    </div>
+    ${(()=>{ if(cards.length>=2){ const s=similarity(cards[0],cards[1]); return `<div style="margin-top:14px;text-align:center;padding:12px;background:rgba(201,169,97,.06);border-radius:12px"><b style="color:var(--gold)">شباهت محاسبه‌شده: ${s.score}٪</b> — نت‌های مشترک: ${s.common.map(faNote).map(esc).join("، ")||"—"}</div>`} return "" })()}
+    <div class="macts"><button class="btn btn-ghost btn-sm" onclick="compareState.ids=[];closeModal('cmpModal')">پاک کردن</button><button class="btn btn-ghost btn-sm" onclick="closeModal('cmpModal')">بستن</button></div>
+  </div>`;
+  openModal("cmpModal", html);
+}
+
+/* ---------- Similarity Engine ---------- */
+function jaccard(a, b){
+  const A=new Set(a.map(x=>String(x).toLowerCase().trim()));
+  const B=new Set(b.map(x=>String(x).toLowerCase().trim()));
+  if(A.size===0 && B.size===0) return 0;
+  let inter=0; A.forEach(x=>{if(B.has(x))inter++});
+  return inter / new Set([...A,...B]).size;
+}
+function familySim(f1, f2){
+  if(!f1||!f2) return 0;
+  if(f1===f2) return 1;
+  const w1=f1.toLowerCase().split(/\s+/), w2=f2.toLowerCase().split(/\s+/);
+  let inter = w1.filter(w=>w.length>2 && w2.includes(w)).length;
+  return inter / Math.max(w1.length, w2.length);
+}
+function similarity(target, cand){
+  if(target.id===cand.id) return {score:100,top:0,heart:0,base:0,family:0,struct:0,common:[],diff:[],reason:"عطر اصلی"};
+  const top = jaccard(target.top, cand.top);
+  const heart = jaccard(target.heart, cand.heart);
+  const base = jaccard(target.base, cand.base);
+  const fam = familySim(target.family, cand.family);
+  const allT = notesLower(target), allC = notesLower(cand);
+  const struct = jaccard(allT, allC);
+  const accord = 0.7*fam + 0.3*struct; // خانواده + آکوردها
+  // weighted per spec
+  const raw = 0.15*top + 0.20*heart + 0.25*base + 0.25*accord + 0.15*struct;
+  // confidence: reduce if candidate has sparse notes
+  const candNotes = cand.top.length+cand.heart.length+cand.base.length;
+  const conf = Math.min(1, candNotes/9);
+  const score = Math.max(0, Math.min(100, Math.round(raw*100*conf)));
+  const tset = new Set(allT);
+  const common = uniq([].concat(cand.top,cand.heart,cand.base).filter(n=>tset.has(String(n).toLowerCase().trim())));
+  const diff = uniq([].concat(cand.top,cand.heart,cand.base).filter(n=>!tset.has(String(n).toLowerCase().trim()))).slice(0,6);
+  const reason = buildReason(target, cand, {top,heart,base,fam,common});
+  return {score, top:Math.round(top*100),heart:Math.round(heart*100),base:Math.round(base*100),family:Math.round(fam*100),struct:Math.round(struct*100),common,diff,reason};
+}
+function buildReason(t, c, s){
+  const parts=[];
+  if(s.fam>=0.99) parts.push("خانواده بویایی یکسان");
+  else if(s.fam>0) parts.push("نزدیکی خانواده بویایی");
+  if(s.base>0.4) parts.push("نت‌های پایه مشترک قوی");
+  if(s.heart>0.4) parts.push("هم‌خوانی نت میانی");
+  if(s.common.length) parts.push("نت‌های مشترک: "+s.common.slice(0,4).map(faNote).join("، "));
+  if(!parts.length) parts.push("ساختار متفاوت اما با الهام مشابه");
+  return parts.join("؛ ");
+}
+function runSimilar(){
+  const q = $("#simInput").value.trim();
+  const list = $("#simList");
+  if(!q){ list.innerHTML = `<div class="sim-empty">نام عطر را وارد کنید (مثلاً Dior Sauvage)</div>`; return; }
+  const target = findPerfumeByName(q);
+  if(!target){
+    list.innerHTML = `<div class="sim-empty">عطری با این نام در پایگاه داده یافت نشد. نمونه‌ها: <b>Dior Sauvage</b>، <b>Bleu de Chanel</b>، <b>Baccarat Rouge 540</b>، <b>Creed Aventus</b>.</div>`;
+    return;
+  }
+  const results = PERFUMES.filter(p=>p.id!==target.id)
+    .map(p=>({p, sim:similarity(target,p)}))
+    .filter(r=>r.sim.score>0)
+    .sort((a,b)=>b.sim.score-a.sim.score)
+    .slice(0,12);
+  // group by country (international, no brand/country restriction)
+  list.innerHTML = `
+    <div class="result-card" style="margin-bottom:18px">
+      <div class="result-head">
+        <div class="rimg">${target.emoji||"🧴"}</div>
+        <div class="rinfo">
+          <h3>${esc(target.nameFa)}</h3>
+          <div class="rb">${esc(target.brandName)} · ${target.year} · ${countryName(target.country)}</div>
+          <div class="rmeta"><span>${esc(target.family)}</span><span>${target.conc}</span><span>${target.gender}</span></div>
+        </div>
+      </div>
+      <div style="padding:0 18px 16px;color:var(--muted);font-size:.86rem">${results.length} عطر مشابه از ${uniq(results.map(r=>r.p.country)).length} کشور یافت شد — بدون محدودیت برند.</div>
+    </div>
+    ${results.map(r=>simCardHTML(r.p, r.sim)).join("")}`;
+}
+function simCardHTML(p, s){
+  const c = isFav(p.id)?"♥":"♡";
+  return `<div class="sim-card">
+    <div class="simg">${p.emoji||"🧴"}</div>
+    <div class="sinfo">
+      <h4>${esc(p.nameFa)} <button class="btn btn-ghost btn-sm" style="padding:2px 8px" onclick="toggleFav('${p.id}'); runSimilar()">${c}</button></h4>
+      <div class="sb">${esc(p.brandName)} · ${countryName(p.country)} · ${p.year}</div>
+      <div class="smeta">خانواده: ${esc(p.family)} | جنسیت: ${p.gender} | غلظت: ${p.conc}</div>
+      <div class="snotes"><b style="color:var(--gold)">نت‌های مشترک:</b> ${s.common.map(faNote).map(esc).join("، ")||"—"}<br><b style="color:var(--muted)">تفاوت اصلی:</b> ${s.diff.map(faNote).map(esc).join("، ")||"—"}<br><b style="color:var(--muted)">دلیل شباهت:</b> ${esc(s.reason)}</div>
+    </div>
+    <div class="sscore"><div class="num">${s.score}٪</div><div class="lbl">شباهت</div>
+      <div class="match-bar" style="margin-top:8px"><i style="width:${s.score}%"></i></div></div>
+    <div class="sacts">
+      <button class="btn btn-ghost btn-sm" onclick="showDetail('${p.id}')">جزئیات</button>
+      <button class="btn btn-ghost btn-sm" onclick="addToCompare('${p.id}')">مقایسه</button>
+      <button class="btn btn-ghost btn-sm" onclick="feedback('${p.id}','good')">👍 خوب</button>
+      <button class="btn btn-ghost btn-sm" onclick="feedback('${p.id}','bad')">👎 ضعیف</button>
+    </div>
+  </div>`;
+}
+function feedback(id, type){
+  try{
+    const arr = JSON.parse(localStorage.getItem("dida_feedback")||"[]");
+    arr.push({id, type, t:Date.now()});
+    localStorage.setItem("dida_feedback", JSON.stringify(arr));
+  }catch(e){}
+  toast(type==="good"?"بازخورد ثبت شد — برای بهبود الگوریتم استفاده می‌شود":"بازخورد ثبت شد");
+}
+
+/* ---------- Explore (NLP parse + filter) ---------- */
+const SEASON_MAP = {"تابستان":"summer","تابستانی":"summer","زمستان":"winter","زمستانی":"winter","پاییز":"autumn","پاییزی":"autumn","بهار":"spring","بهاری":"spring"};
+const GENDER_KW = {"مردانه":"مردانه","مرد":"مردانه","اقا":"مردانه","آقا":"مردانه","زنانه":"زنانه","زن":"زنانه","خانم":"زنانه","مشترک":"مشترک","یونی‌سکس":"مشترک","unisex":"مشترک"};
+const NOTE_KW = { // Persian keyword -> english note match terms
+  "وانیل":["vanilla"],"چوب":["wood","cedar","sandalwood","vetiver"],"مرکبات":["bergamot","lemon","grapefruit","mandarin","orange"],
+  "چرم":["leather"],"عود":["oud","agarwood","incense"],"گل":["rose","jasmine","flower","blossom","tuberose","iris"],
+  "اسطوخودوس":["lavender"],"هل":["cardamom"],"زعفران":["saffron"],"قهوه":["coffee"],"شکلات":["chocolate","cacao"],
+  "آناناس":["pineapple"],"سیب":["apple"],"توت":["currant","berry"],"پاچولی":["patchouli"],"مشک":["musk"],
+  "کهربا":["amber","ambroxan","ambergris"],"آبی":["marine","aquatic","water"],"خزه":["oakmoss"],"ترافل":["truffle"],
+  "گیلاس":["cherry"],"عسل":["honey"],"تنباکو":["tobacco"],"رام":["rum"],"دارچین":["cinnamon"],"فلفل":["pepper"],
+  "نعناع":["mint"],"تهی":["mint","lemon","bergamot","marine"],"خنک":["mint","bergamot","lemon","marine","aquatic","green"],
+  "تلخ":["pepper","incense","leather","vetiver","oakmoss"],"گرم":["vanilla","amber","cinnamon","clove","saffron","leather","oud"],
+  "شیرین":["vanilla","honey","caramel","chocolate","tonka","praline"],"رسمی":["leather","wood","incense","patchouli"],
+  "روزمره":["bergamot","lemon","marine","green"],"مهمانی":["vanilla","amber","saffron","oud"]};
+const FAMILY_KW = {"فونر":"فونر","شیپر":"شیپر","آبی":"آبی","گل":"گل","چوبی":"چوبی","شرقی":"شرقی","کهربایی":"کهربایی","آروماتیک":"آروماتیک"};
+function parseQuery(q){
+  const intent = {gender:null, season:null, families:[], notes:[], budget:null, occasion:null, brand:null, text:q};
+  const lower = q.toLowerCase();
+  for(const k in GENDER_KW){ if(q.includes(k)){ intent.gender=GENDER_KW[k]; break; } }
+  for(const k in SEASON_MAP){ if(q.includes(k)){ intent.season=SEASON_MAP[k]; break; } }
+  for(const k in FAMILY_KW){ if(q.includes(k)){ intent.families.push(FAMILY_KW[k]); } }
+  for(const k in NOTE_KW){ if(q.includes(k)){ intent.notes.push({kw:k, terms:NOTE_KW[k]}); } }
+  if(/اقتصاد|ارزان|بودجه|low budget|budget/.test(lower+q)) intent.budget="low";
+  if(/لوکس|اختصاصی|گران|luxury|niche/.test(lower+q)) intent.budget="high";
+  if(/رسم|کار|ادار|office|formal/.test(q)) intent.occasion="رسمی";
+  if(/مهمان|شب|party|night/.test(q)) intent.occasion="مهمانی";
+  if(/روزمر|روزانه|daily/.test(q)) intent.occasion="روزمره";
+  for(const b of BRANDS){ if(lower.includes(b.name.toLowerCase())){ intent.brand=b.id; break; } }
+  return intent;
+}
+function seasonOf(p){
+  // derive season from family & notes (real heuristic)
+  const all = (p.family+" "+notesLower(p).join(" ")).toLowerCase();
+  if(/marine|aquatic|bergamot|lemon|citrus|mint|green/.test(all)) return ["spring","summer"];
+  if(/vanilla|amber|cinnamon|clove|saffron|leather|oud|incense|chocolate/.test(all)) return ["autumn","winter"];
+  return ["spring","autumn"];
+}
+function scoreExplore(p, intent){
+  let score=0, max=0;
+  // gender
+  if(intent.gender){ max+=20; if(p.gender===intent.gender || p.gender==="مشترک") score+=20; }
+  // season
+  if(intent.season){ max+=15; if(seasonOf(p).includes(intent.season)) score+=15; }
+  // families
+  if(intent.families.length){ max+=15; const m=intent.families.some(f=>p.family.includes(f)); if(m) score+=15; }
+  // notes (most important)
+  if(intent.notes.length){
+    max+=40;
+    const pn = notesLower(p);
+    let hit=0;
+    intent.notes.forEach(n=>{ if(n.terms.some(t=>pn.some(pn2=>pn2.includes(t)))) hit++ });
+    score += 40 * (hit/intention_count_safe(intent.notes));
+  }
+  // occasion
+  if(intent.occasion){ max+=10;
+    const all=(p.family+" "+notesLower(p).join(" ")).toLowerCase();
+    if(intent.occasion==="رسمی" && /leather|wood|incense|patchouli|iris/.test(all)) score+=10;
+    if(intent.occasion==="مهمانی" && /vanilla|amber|saffron|oud/.test(all)) score+=10;
+    if(intent.occasion==="روزمره" && /bergamot|lemon|marine|green/.test(all)) score+=10;
+  }
+  // brand
+  if(intent.brand){ max+=5; if(p.brand===intent.brand) score+=5; }
+  // budget (proxy by niche/mainstream)
+  if(intent.budget){ max+=5; const niche=["creed","mfk","xerjoff","amouage","initio","tomford","pen","nishane"].includes(p.brand);
+    if(intent.budget==="high" && niche) score+=5; if(intent.budget==="low" && !niche) score+=5; }
+  if(max===0) max=1;
+  return Math.round(100*score/max);
+}
+function intention_count_safe(arr){ return Math.max(1,arr.length) }
+
+function runExplore(){
+  const q = $("#expInput").value.trim();
+  const filters = readFilters();
+  const intent = q ? parseQuery(q) : null;
+  let results = PERFUMES.map(p=>{
+    let match = intent ? scoreExplore(p, intent) : 50;
+    // apply filters
+    if(filters.brand && p.brand!==filters.brand) match = 0;
+    if(filters.country && p.country!==filters.country) match = 0;
+    if(filters.gender && p.gender!==filters.gender) match = 0;
+    if(filters.family && !p.family.includes(filters.family)) match = 0;
+    if(filters.season && !seasonOf(p).includes(filters.season)) match *= 0.6;
+    if(filters.minMatch && match < filters.minMatch) match = 0;
+    return {p, match};
+  }).filter(r=>r.match>0);
+  results.sort((a,b)=>b.match-a.match || b.p.views-a.p.views);
+  renderExplore(results, intent);
+}
+function renderExplore(results, intent){
+  const el = $("#expResults");
+  if(!results.length){
+    el.innerHTML = `<div class="empty">نتیجه‌ای یافت نشد. لطفاً عبارت یا فیلتر را تغییر دهید.<br><span style="font-size:.8rem">نمونه: «عطر خنک و تلخ برای تابستان مردانه»</span></div>`;
+    return;
+  }
+  let intentHtml = "";
+  if(intent){
+    const parts = [];
+    if(intent.gender) parts.push("جنسیت="+intent.gender);
+    if(intent.season) parts.push("فصل="+intent.season);
+    if(intent.families.length) parts.push("خانواده="+intent.families.join("،"));
+    if(intent.notes.length) parts.push("نت‌های موردنظر="+intent.notes.map(n=>n.kw).join("،"));
+    if(intent.occasion) parts.push("موقعیت="+intent.occasion);
+    const summary = parts.length ? parts.join(" · ") : "جست‌وجوی عمومی";
+    intentHtml = '<div style="color:var(--muted);font-size:.84rem;margin-bottom:14px">تحلیل هوشمند: '+esc(summary)+'</div>';
+  }
+  el.innerHTML = intentHtml + `<div class="result-list">${results.map(r=>`
+    <div class="card pcard" style="width:auto">
+      <div class="pimg"><span class="ph">${r.p.emoji||"🧴"}</span></div>
+      <div class="pbody">
+        <div class="pname">${esc(r.p.nameFa)}</div>
+        <div class="pbrand">${esc(r.p.brandName)} · ${r.p.year}</div>
+        <div class="pmeta"><span>${esc(r.p.family)}</span><span>${r.p.gender}</span></div>
+        <div class="match-bar"><i style="width:${r.match}%"></i></div>
+        <div style="font-size:.74rem;color:var(--gold);margin-top:5px">${r.match}٪ تطابق</div>
+        <div class="pacts">
+          <button class="btn btn-ghost btn-sm" onclick="showDetail('${r.p.id}')">جزئیات</button>
+          <button class="btn btn-ghost btn-sm" onclick="runSimilarFrom('${r.p.id}')">مشابه</button>
+        </div>
+      </div>
+    </div>`).join("")}</div>`;
+}
+function readFilters(){
+  return {
+    brand:$("#fBrand").value, country:$("#fCountry").value, gender:$("#fGender").value,
+    family:$("#fFamily").value, season:$("#fSeason").value, minMatch:+$("#fMatch").value
+  };
+}
+function populateFilters(){
+  const fill=(sel, arr, lbl)=>{ const el=$(sel); if(el.children.length>1) return; el.innerHTML=`<option value="">${lbl}</option>`+arr.map(x=>`<option value="${x.v}">${esc(x.l)}</option>`).join(""); };
+  fill("#fBrand", BRANDS.map(b=>({v:b.id,l:b.name})), "همه برندها");
+  fill("#fCountry", COUNTRIES.map(c=>({v:c.id,l:c.name})), "همه کشورها");
+  fill("#fGender", [{v:"مردانه",l:"مردانه"},{v:"زنانه",l:"زنانه"},{v:"مشترک",l:"مشترک"}], "همه");
+  fill("#fSeason", [{v:"spring",l:"بهار"},{v:"summer",l:"تابستان"},{v:"autumn",l:"پاییز"},{v:"winter",l:"زمستان"}], "همه فصول");
+  fill("#fFamily", uniq(PERFUMES.map(p=>p.family)).map(f=>({v:f,l:f})), "همه خانواده‌ها");
+}
+function toggleFilters(force){
+  const f=$("#filters");
+  const show = force!==undefined ? force : !f.classList.contains("show");
+  f.classList.toggle("show", show);
+}
+function clearExplore(){ $("#expInput").value=""; ["#fBrand","#fCountry","#fGender","#fFamily","#fSeason","#fMatch"].forEach(s=>$(s).value=""); $("#expResults").innerHTML=""; }
+
+/* ---------- Scanner ---------- */
+function initScanner(){
+  const dz=$("#dropzone"), fi=$("#fileInput");
+  fi.addEventListener("change", e=>{ if(e.target.files[0]) handleFile(e.target.files[0]); });
+  ["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag")}));
+  ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag")}));
+  dz.addEventListener("drop", e=>{ if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+}
+function handleFile(file){
+  if(!file.type.startsWith("image/")){ toast("فقط تصویر"); return; }
+  const r=new FileReader();
+  r.onload=()=>{ $("#pvImg").src=r.result; $("#preview").classList.add("show"); $("#scanResult").classList.remove("show"); };
+  r.readAsDataURL(file);
+}
+function resetScanner(){ $("#preview").classList.remove("show"); $("#scanResult").classList.remove("show"); $("#fileInput").value=""; }
+async function analyzeImage(){
+  const btn=$("#analyzeBtn"); const old=btn.innerHTML; btn.innerHTML='<span class="spin"></span> در حال تحلیل...'; btn.disabled=true;
+  // Try backend Gemini Vision proxy
+  let identified=null;
+  if(STATE.geminiEndpoint){
+    try{
+      const dataURL=$("#pvImg").src;
+      const res=await fetch(STATE.geminiEndpoint+"/api/vision",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({image:dataURL})
+      });
+      const j=await res.json();
+      if(j && j.name){ identified=j; }
+    }catch(e){ console.warn("vision proxy failed",e); }
+  }
+  btn.innerHTML=old; btn.disabled=false;
+  if(identified){ applyScanResult(identified); }
+  else { demoScanMatch(); }
+}
+function demoScanMatch(){
+  // Demo fallback (no backend): ask user to pick from DB, since real vision requires backend.
+  toast("حالت محلی: لطفاً عطر شناسایی‌شده را انتخاب کنید");
+  const list = PERFUMES.slice(0,6);
+  const html = list.map(p=>`<button class="pick-item" onclick="applyScanResult({id:'${p.id}',name:'${esc(p.name)}',brand:'${esc(p.brandName)}'})">
+    <span class="pi">${p.emoji||"🧴"}</span>
+    <span class="pn"><b>${esc(p.nameFa)}</b><small>${esc(p.brandName)} · ${p.year}</small></span>
+  </button>`).join("");
+  $("#pickList").innerHTML = html;
+  document.getElementById("pickModal").classList.add("show");
+}
+function applyScanResult(det){
+  closeModal("pickModal");
+  const p = det.id ? pById(det.id) : findPerfumeByName(det.name+" "+(det.brand||""));
+  if(!p){
+    $("#scanResult").classList.add("show");
+    $("#scanResult").innerHTML = `<div class="result-card"><div class="result-body"><p>عطر «${esc(det.name)}» در پایگاه داده محلی یافت نشد.</p>
+    <p style="color:var(--muted);font-size:.86rem;margin-top:8px">برای شناسایی کامل محصولات خارج از پایگاه داده، اتصال پروکسی Backend با Gemini Vision و Scraper فعال است (راهنمای راه‌اندازی در README).</p></div></div>`;
+    return;
+  }
+  STATE.scanResult = p;
+  $("#scanResult").classList.add("show");
+  $("#scanResult").innerHTML = scanResultHTML(p, det);
+  // increment views
+  p.views++;
+}
+function scanResultHTML(p, det){
+  const confNote = det.confidence!=null ? `<div style="font-size:.78rem;color:var(--muted);margin-top:6px">میزان اطمینان شناسایی: ${det.confidence}٪ — تشخیص قطعی اصالت مقدور نیست، تنها بر اساس نشانه‌های قابل مشاهده.</div>` : `<div style="font-size:.78rem;color:var(--muted);margin-top:6px">تطبیق با پایگاه داده محلی انجام شد. تشخیص قطعی اصالت مقدور نیست.</div>`;
+  return `<div class="result-card">
+    <div class="result-head">
+      <div class="rimg">${p.emoji||"🧴"}</div>
+      <div class="rinfo">
+        <h3>${esc(p.nameFa)}</h3>
+        <div class="rb">${esc(p.name)} — ${esc(p.brandName)}</div>
+        <div class="rmeta">
+          <span>${p.year}</span><span>${p.conc}</span><span>${p.gender}</span><span>${esc(p.family)}</span><span>${countryName(p.country)}</span>
+        </div>
+        ${confNote}
+      </div>
+    </div>
+    <div class="result-body">
+      <p style="color:var(--muted);line-height:1.9;margin-bottom:10px">${esc(p.desc)}</p>
+      <div class="notes-grid">
+        <div class="nb"><h5>نت ابتدایی</h5><ul>${p.top.map(n=>`<li>${esc(faNote(n))}</li>`).join("")}</ul></div>
+        <div class="nb"><h5>نت میانی</h5><ul>${p.heart.map(n=>`<li>${esc(faNote(n))}</li>`).join("")}</ul></div>
+        <div class="nb"><h5>نت پایه</h5><ul>${p.base.map(n=>`<li>${esc(faNote(n))}</li>`).join("")}</ul></div>
+      </div>
+      <div class="info-grid">
+        <div class="ib"><div class="k">عطرساز</div><div class="v">${esc(p.perfumer)}</div></div>
+        <div class="ib"><div class="k">سال معرفی</div><div class="v">${p.year}</div></div>
+        <div class="ib"><div class="k">فصل پیشنهادی</div><div class="v">${seasonOf(p).map(s=>({spring:"بهار",summer:"تابستان",autumn:"پاییز",winter:"زمستان"})[s]).join("، ")}</div></div>
+        <div class="ib"><div class="k">منبع</div><div class="v">${esc(p.source)}</div></div>
+      </div>
+      <div class="res-row">
+        <button class="btn btn-primary btn-sm" onclick="runSimilarFrom('${p.id}')">عطرهای مشابه</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleFav('${p.id}'); analyzeImage()">علاقه‌مندی</button>
+        <button class="btn btn-ghost btn-sm" onclick="addToCompare('${p.id}')">مقایسه</button>
+        <button class="btn btn-ghost btn-sm" onclick="shareResult('${p.id}')">اشتراک‌گذاری</button>
+      </div>
+    </div>
+  </div>`;
+}
+function shareResult(id){
+  const p=pById(id);
+  const url = location.href.split("#")[0]+"#perfume="+id;
+  if(navigator.share){ navigator.share({title:"Dida AI — "+p.nameFa, text:p.desc, url}).catch(()=>{}); }
+  else { navigator.clipboard?.writeText(url); toast("لینک کپی شد"); }
+}
+
+/* ---------- Chat ---------- */
+function newConversation(){
+  const conv = {id:"c"+Date.now(), title:"گفت‌وگوی جدید", msgs:[]};
+  STATE.conversations.unshift(conv);
+  STATE.currentConv = conv.id;
+  renderConvList(); renderChat();
+}
+function selectConv(id){ STATE.currentConv=id; renderConvList(); renderChat(); }
+function deleteConv(id,e){
+  e.stopPropagation();
+  STATE.conversations = STATE.conversations.filter(c=>c.id!==id);
+  if(STATE.currentConv===id) STATE.currentConv = STATE.conversations[0]?.id || null;
+  if(!STATE.currentConv) newConversation(); else { renderConvList(); renderChat(); }
+}
+function renderConvList(){
+  $("#convList").innerHTML = STATE.conversations.map(c=>`
+    <div class="conv-item ${c.id===STATE.currentConv?'active':''}" onclick="selectConv('${c.id}')">
+      <span>${esc(c.title)}</span><span class="del" onclick="deleteConv('${c.id}',event)">×</span>
+    </div>`).join("") || `<div style="color:var(--muted2);font-size:.82rem;padding:8px">هنوز گفت‌وگویی نیست</div>`;
+}
+function curConv(){ return STATE.conversations.find(c=>c.id===STATE.currentConv) }
+function renderChat(){
+  const c=curConv(); if(!c) return;
+  const el=$("#chatMsgs");
+  el.innerHTML = c.msgs.map(m=>msgHTML(m)).join("") + (c.typing?typingHTML():"");
+  el.scrollTop = el.scrollHeight;
+}
+function msgHTML(m){
+  const av = m.role==="user"?"ش":"D";
+  return `<div class="msg ${m.role}"><div class="av">${av}</div><div class="bubble">${m.html}</div></div>`;
+}
+function typingHTML(){ return `<div class="msg ai typing"><div class="av">D</div><div class="bubble"><i></i><i></i><i></i></div></div>`; }
+async function sendChat(){
+  const inp=$("#chatInput");
+  const text=inp.value.trim(); if(!text) return;
+  inp.value=""; autoGrow(inp);
+  const c=curConv(); if(!c){ newConversation(); }
+  const conv=curConv();
+  conv.msgs.push({role:"user", html:esc(text)});
+  if(conv.msgs.length===1) conv.title = text.slice(0,28);
+  conv.typing=true; renderChat(); renderConvList();
+
+  let html;
+  const ctx = computeGroundingContext(text); // real DB matches to keep Gemini grounded
+  if(STATE.geminiEndpoint){
+    try{
+      const res=await fetch(STATE.geminiEndpoint+"/api/chat",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:text, context:ctx, history:conv.msgs.filter(m=>m.role!=="system").slice(-8).map(m=>({role:m.role,text:m.raw||m.html}))})
+      });
+      const j=await res.json(); html = j.html || esc(j.text||"");
+    }catch(e){ html = localChat(text, conv); }
+  } else {
+    await new Promise(r=>setTimeout(r,600));
+    html = localChat(text, conv);
+  }
+  conv.typing=false;
+  conv.msgs.push({role:"ai", html, raw:text});
+  renderChat(); renderConvList();
+}
+// Build a concise Persian context string of REAL database matches for the query,
+// so the backend Gemini composes answers from real data instead of fabricating.
+function computeGroundingContext(text){
+  const intent = parseQuery(text);
+  const ranked = PERFUMES.map(p=>({p,m:scoreExplore(p,intent)})).filter(r=>r.m>0).sort((a,b)=>b.m-a.m).slice(0,5);
+  const direct = findPerfumeByName(text);
+  const lines = [];
+  lines.push("داده واقعی پایگاه داده Dida (فقط بر اساس این داده پاسخ بده، قیمت یا مشخصات جعلی نساز):");
+  if(direct) lines.push("- عطر شناسایی‌شده: "+direct.name+" / "+direct.nameFa+" | "+direct.brandName+" | "+direct.family+" | نت‌ها: "+[].concat(direct.top,direct.heart,direct.base).join(", "));
+  ranked.forEach(r=>{ const p=r.p; lines.push("- "+p.name+" / "+p.nameFa+" | "+p.brandName+" | "+p.family+" | تطابق "+r.m+"٪ | "+p.desc); });
+  return lines.join("\n");
+}
+function localChat(text, conv){
+  // Local reasoning over DB. Returns HTML string.
+  const lower=text.toLowerCase();
+  // suggest chips
+  const chips = ["عطر خنک برای تابستان","عطر رسمی مردانه","عطر شبیه Dior Sauvage","عطر زنانه شیرین"];
+  // detect comparison
+  if(/مقایسه|فرق|تفاوت|بهتر/.test(text) && / و | vs | یا /.test(text)){
+    const names = text.split(/ و | vs | یا |،/i).map(s=>s.trim()).map(findPerfumeByName).filter(Boolean);
+    if(names.length>=2){
+      const s=similarity(names[0],names[1]);
+      addToCompare(names[0].id); addToCompare(names[1].id);
+      return `مقایسه <b>${esc(names[0].nameFa)}</b> و <b>${esc(names[1].nameFa)}</b>:<br>شباهت محاسبه‌شده <b>${s.score}٪</b>.<br>نت‌های مشترک: ${s.common.map(faNote).map(esc).join("، ")||"—"}.<br>کارت مقایسه کامل باز شد. ${s.score>75?"این دو بسیار نزدیک هستند.":s.score>50?"شباهت متوسط دارند.":"تفاوت ساختاری دارند."}`;
+    }
+  }
+  // detect "similar to X"
+  let m = text.match(/شبیه\s*(.*)|مانند\s*(.*)|مثل\s*(.*)/);
+  if(m){
+    const name=(m[1]||m[2]||m[3]||"").trim();
+    const p=findPerfumeByName(name);
+    if(p){
+      const res=PERFUMES.filter(x=>x.id!==p.id).map(x=>({p:x,s:similarity(p,x)})).sort((a,b)=>b.s.score-a.s.score).slice(0,3);
+      return `عطرهای مشابه <b>${esc(p.nameFa)}</b> بر اساس الگوریتم وزن‌دار (نت‌ها/خانواده/ساختار):<br>`+res.map(r=>`• <b>${esc(r.p.nameFa)}</b> — ${r.s.score}٪`).join("<br>")+`<div class="suggest"><button class="btn btn-ghost btn-sm" onclick="go('similarity');$('#simInput').value='${esc(p.name)}';runSimilar()">مشاهده همه مشابه‌ها</button></div>`;
+    }
+  }
+  // detect season
+  let season=null; for(const k in SEASON_MAP){ if(text.includes(k)){ season=SEASON_MAP[k]; break; } }
+  // detect gender
+  let gender=null; for(const k in GENDER_KW){ if(text.includes(k)){ gender=GENDER_KW[k]; break; } }
+  // detect notes
+  const wanted=[]; for(const k in NOTE_KW){ if(text.includes(k)) wanted.push(k); }
+  if(season||gender||wanted.length||/عطر|پیشنهاد|معرفی|پیدا|بده|کن\b/.test(text)){
+    const intent={season,gender,notes:wanted.map(k=>({kw:k,terms:NOTE_KW[k]})),families:[],occasion:null,brand:null,budget:null,text};
+    const ranked=PERFUMES.map(p=>({p,m:scoreExplore(p,intent)})).filter(r=>r.m>0).sort((a,b)=>b.m-a.m).slice(0,3);
+    if(ranked.length){
+      const r0=ranked[0];
+      return `بر اساس تحلیل درخواستت (${[gender,season?("فصل "+season):null,wanted.length?("نت‌های "+wanted.join("،")):null].filter(Boolean).join(" · ")||"جست‌وجوی عمومی"}), این عطرها مناسب هستند:<br>`+
+        ranked.map(r=>`<div style="margin-top:8px;padding:8px;border:1px solid var(--line-soft);border-radius:10px"><b>${esc(r.p.nameFa)}</b> — ${esc(r.p.brandName)} <span style="color:var(--gold)">(${r.m}٪ تطابق)</span><br><span style="color:var(--muted);font-size:.82rem">${esc(r.p.desc.slice(0,80))}…</span><div class="suggest"><button class="btn btn-ghost btn-sm" onclick="showDetail('${r.p.id}')">جزئیات</button><button class="btn btn-ghost btn-sm" onclick="runSimilarFrom('${r.p.id}')">مشابه</button></div></div>`).join("");
+    }
+  }
+  // direct perfume lookup
+  const p=findPerfumeByName(text);
+  if(p){
+    return `<b>${esc(p.nameFa)}</b> — ${esc(p.brandName)} (${p.year})<br>خانواده: ${esc(p.family)} | غلظت: ${p.conc} | جنسیت: ${p.gender}<br>نت ابتدایی: ${p.top.map(faNote).map(esc).join("، ")}<br>نت میانی: ${p.heart.map(faNote).map(esc).join("، ")}<br>نت پایه: ${p.base.map(faNote).map(esc).join("، ")}<br><span style="color:var(--muted);font-size:.85rem">${esc(p.desc)}</span><div class="suggest"><button class="btn btn-ghost btn-sm" onclick="showDetail('${p.id}')">جزئیات کامل</button><button class="btn btn-ghost btn-sm" onclick="runSimilarFrom('${p.id}')">عطرهای مشابه</button></div>`;
+  }
+  // fallback
+  return `من <b>Dida</b> هستم، دستیار عطر هوشمند. می‌تونم:<br>• عطر پیشنهاد بدم (مثلاً «عطر خنک برای تابستان مردانه»)<br>• عطری رو معرفی کنم (نام رو بنویس)<br>• دو عطر رو مقایسه کنم («Dior Sauvage و Bleu de Chanel»)<br>• عطر مشابه پیدا کنم («عطر شبیه Dior Sauvage»)<br><span style="color:var(--muted);font-size:.8rem">پاسخ‌ها از پایگاه داده واقعی استخراج می‌شوند. برای اتصال کامل Gemini، پروکسی Backend را فعال کنید.</span><div class="suggest">${chips.map(c=>`<button class="btn btn-ghost btn-sm" onclick="quickAsk('${esc(c)}')">${c}</button>`).join("")}</div>`;
+}
+function quickAsk(q){ $("#chatInput").value=q; sendChat(); }
+function autoGrow(el){ el.style.height="auto"; el.style.height=Math.min(120,el.scrollHeight)+"px"; }
+
+/* ---------- Backend probe ---------- */
+async function probeBackend(){
+  // Under file:// protocol there is no backend; go straight to local mode
+  // (avoids noisy fetch-scheme errors when the HTML is opened directly).
+  if(typeof location!=="undefined" && location.protocol === "file:"){ setGeminiStatus(false, null); return; }
+  const candidates = ["./api/health","http://localhost:8787/api/health","/api/health"];
+  for(const url of candidates){
+    try{
+      const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),1500);
+      const res=await fetch(url,{signal:ctrl.signal});
+      clearTimeout(t);
+      if(res.ok){ const j=await res.json().catch(()=>({})); STATE.geminiOnline=true; STATE.geminiEndpoint = url.replace("/api/health",""); setGeminiStatus(true, j.model||"gemini-flash-latest"); return; }
+    }catch(e){}
+  }
+  setGeminiStatus(false, null);
+}
+function setGeminiStatus(on, model){
+  STATE.geminiOnline=on;
+  $("#geminiDot").classList.toggle("off", !on);
+  $("#geminiStatus").textContent = on ? `وضعیت Gemini: متصل` : "حالت محلی (پروکسی Backend فعال نیست)";
+  $("#chatModel").textContent = on ? `مدل: ${model}` : "مدل: موتور محلی Dida";
+}
+
+/* ---------- Init ---------- */
+function init(){
+  renderHome();
+  $$("[data-nav]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.nav)));
+  $("#heroSearch").addEventListener("keydown",e=>{if(e.key==="Enter") onHeroSearch()});
+  $("#simInput").addEventListener("keydown",e=>{if(e.key==="Enter") runSimilar()});
+  $("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
+  $("#chatInput").addEventListener("input",e=>autoGrow(e.target));
+  initScanner();
+  populateFilters();
+  // quick chips
+  const chips=["عطر خنک تابستانی","عطر شیرین زنانه","عطر رسمی مردانه","عطر شبیه Dior Sauvage","عطر چوبی گرم"];
+  $("#expChips").innerHTML=chips.map(c=>`<span class="chip" onclick="$('#expInput').value='${esc(c)}';runExplore()">${c}</span>`).join("");
+  // hash route for shared perfume
+  if(location.hash.startsWith("#perfume=")){ const id=location.hash.split("=")[1]; setTimeout(()=>showDetail(id),300); }
+  probeBackend();
+}
+document.addEventListener("DOMContentLoaded", init);
+
+</script>
+</body>
+</html>

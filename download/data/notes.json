@@ -1,0 +1,546 @@
+[
+  {
+    "en": "bergamot",
+    "fa": "برگاموت"
+  },
+  {
+    "en": "pepper",
+    "fa": "فلفل"
+  },
+  {
+    "en": "sichuan pepper",
+    "fa": "فلفل سیچوان"
+  },
+  {
+    "en": "lavender",
+    "fa": "اسطوخودوس"
+  },
+  {
+    "en": "star anise",
+    "fa": "انیس ستاره‌ای"
+  },
+  {
+    "en": "nutmeg",
+    "fa": "جوز هندی"
+  },
+  {
+    "en": "ambroxan",
+    "fa": "آمبروکسان"
+  },
+  {
+    "en": "cedar",
+    "fa": "سدر"
+  },
+  {
+    "en": "labdanum",
+    "fa": "لبدانوم"
+  },
+  {
+    "en": "grapefruit",
+    "fa": "گریپ‌فروت"
+  },
+  {
+    "en": "lemon",
+    "fa": "لیمو"
+  },
+  {
+    "en": "mint",
+    "fa": "نعناع"
+  },
+  {
+    "en": "ginger",
+    "fa": "زنجبیل"
+  },
+  {
+    "en": "jasmine",
+    "fa": "یاس"
+  },
+  {
+    "en": "iso e super",
+    "fa": "ایزو ئی سوپر"
+  },
+  {
+    "en": "incense",
+    "fa": "عود کلیسایی"
+  },
+  {
+    "en": "vetiver",
+    "fa": "وترور"
+  },
+  {
+    "en": "sandalwood",
+    "fa": "صندل"
+  },
+  {
+    "en": "aldehydes",
+    "fa": "آلدهیدها"
+  },
+  {
+    "en": "ylang-ylang",
+    "fa": "ایلنگ ایلنگ"
+  },
+  {
+    "en": "neroli",
+    "fa": "نرولی"
+  },
+  {
+    "en": "iris",
+    "fa": "سوسن"
+  },
+  {
+    "en": "rose",
+    "fa": "رز"
+  },
+  {
+    "en": "lily of the valley",
+    "fa": "لاله دره"
+  },
+  {
+    "en": "musk",
+    "fa": "مشک"
+  },
+  {
+    "en": "pineapple",
+    "fa": "آناناس"
+  },
+  {
+    "en": "black currant",
+    "fa": "کشمش سیاه"
+  },
+  {
+    "en": "apple",
+    "fa": "سیب"
+  },
+  {
+    "en": "birch",
+    "fa": "توس"
+  },
+  {
+    "en": "patchouli",
+    "fa": "پاچولی"
+  },
+  {
+    "en": "oakmoss",
+    "fa": "خزه بلوط"
+  },
+  {
+    "en": "ambergris",
+    "fa": "عنبر"
+  },
+  {
+    "en": "vanilla",
+    "fa": "وانیل"
+  },
+  {
+    "en": "truffle",
+    "fa": "ترافل"
+  },
+  {
+    "en": "gardenia",
+    "fa": "گاردنیا"
+  },
+  {
+    "en": "orchid",
+    "fa": "ارکیده"
+  },
+  {
+    "en": "lotus",
+    "fa": "نیلوفر"
+  },
+  {
+    "en": "chocolate",
+    "fa": "شکلات"
+  },
+  {
+    "en": "green apple",
+    "fa": "سیب سبز"
+  },
+  {
+    "en": "tonka",
+    "fa": "تنباکو"
+  },
+  {
+    "en": "tonka bean",
+    "fa": "لوبیا تنکا"
+  },
+  {
+    "en": "caraway",
+    "fa": "کاراوی"
+  },
+  {
+    "en": "cardamom",
+    "fa": "هل"
+  },
+  {
+    "en": "blood mandarin",
+    "fa": "ماندارین خونی"
+  },
+  {
+    "en": "rosemary",
+    "fa": "رزماری"
+  },
+  {
+    "en": "coriander",
+    "fa": "گشنیز"
+  },
+  {
+    "en": "cinnamon",
+    "fa": "دارچین"
+  },
+  {
+    "en": "cumin",
+    "fa": "زیره"
+  },
+  {
+    "en": "white musk",
+    "fa": "مشک سفید"
+  },
+  {
+    "en": "amber",
+    "fa": "کهربا"
+  },
+  {
+    "en": "leather",
+    "fa": "چرم"
+  },
+  {
+    "en": "white woods",
+    "fa": "چوب‌های سفید"
+  },
+  {
+    "en": "coconut",
+    "fa": "نارگیل"
+  },
+  {
+    "en": "cassia",
+    "fa": "کاسیا"
+  },
+  {
+    "en": "honey",
+    "fa": "عسل"
+  },
+  {
+    "en": "apricot",
+    "fa": "زردآلو"
+  },
+  {
+    "en": "caramel",
+    "fa": "کارامل"
+  },
+  {
+    "en": "saffron",
+    "fa": "زعفران"
+  },
+  {
+    "en": "amberwood",
+    "fa": "چوب کهربایی"
+  },
+  {
+    "en": "fir resin",
+    "fa": "رزن کاج"
+  },
+  {
+    "en": "orange",
+    "fa": "پرتقال"
+  },
+  {
+    "en": "mandarin orange",
+    "fa": "ماندارین"
+  },
+  {
+    "en": "tangerine",
+    "fa": "تانجرین"
+  },
+  {
+    "en": "mandarin",
+    "fa": "ماندارین"
+  },
+  {
+    "en": "pelargonium",
+    "fa": "پلارگونیوم"
+  },
+  {
+    "en": "pineapple leaf",
+    "fa": "برگ آناناس"
+  },
+  {
+    "en": "coumarin",
+    "fa": "کومارین"
+  },
+  {
+    "en": "geranium",
+    "fa": "ژرانیوم"
+  },
+  {
+    "en": "mimosa",
+    "fa": "میموزا"
+  },
+  {
+    "en": "opoponax",
+    "fa": "اوپوپوناکس"
+  },
+  {
+    "en": "orange blossom",
+    "fa": "گل پرتقال"
+  },
+  {
+    "en": "fig leaf",
+    "fa": "برگ انجیر"
+  },
+  {
+    "en": "aquatic notes",
+    "fa": "نت‌های آبی"
+  },
+  {
+    "en": "marine accord",
+    "fa": "اکورد دریایی"
+  },
+  {
+    "en": "violet leaf",
+    "fa": "برگ بنفشه"
+  },
+  {
+    "en": "papyrus",
+    "fa": "پاپیروس"
+  },
+  {
+    "en": "juniper berries",
+    "fa": "زردآلو جونیپر"
+  },
+  {
+    "en": "toffee",
+    "fa": "تافی"
+  },
+  {
+    "en": "cypress",
+    "fa": "سرو"
+  },
+  {
+    "en": "iris root",
+    "fa": "ریشه سوسن"
+  },
+  {
+    "en": "cashmeran",
+    "fa": "کاشمران"
+  },
+  {
+    "en": "tea",
+    "fa": "چای"
+  },
+  {
+    "en": "licorice",
+    "fa": "شیرین‌بیان"
+  },
+  {
+    "en": "anise",
+    "fa": "انیس"
+  },
+  {
+    "en": "sour cherry",
+    "fa": "گیلاس ترش"
+  },
+  {
+    "en": "red fruits",
+    "fa": "میوه‌های قرمز"
+  },
+  {
+    "en": "rum",
+    "fa": "رام"
+  },
+  {
+    "en": "tobacco",
+    "fa": "تنباکو"
+  },
+  {
+    "en": "beeswax",
+    "fa": "موم زنبور"
+  },
+  {
+    "en": "oregano",
+    "fa": "پونه کوهی"
+  },
+  {
+    "en": "civet",
+    "fa": "سیوت"
+  },
+  {
+    "en": "castoreum",
+    "fa": "کاستورئوم"
+  },
+  {
+    "en": "agarwood",
+    "fa": "عود"
+  },
+  {
+    "en": "oud",
+    "fa": "عود"
+  },
+  {
+    "en": "mate",
+    "fa": "ماته"
+  },
+  {
+    "en": "cyclamen",
+    "fa": "سایکلامن"
+  },
+  {
+    "en": "posidonia",
+    "fa": "پوزیدونیا"
+  },
+  {
+    "en": "santolina",
+    "fa": "سانتولینا"
+  },
+  {
+    "en": "clary sage",
+    "fa": "اسفند کوهی"
+  },
+  {
+    "en": "bitter orange",
+    "fa": "پرتقال تلخ"
+  },
+  {
+    "en": "turkish rose",
+    "fa": "رز ترک"
+  },
+  {
+    "en": "bulgarian rose",
+    "fa": "رز بلغار"
+  },
+  {
+    "en": "cypriol",
+    "fa": "سیپریول"
+  },
+  {
+    "en": "black pepper",
+    "fa": "فلفل سیاه"
+  },
+  {
+    "en": "pink pepper",
+    "fa": "فلفل صورتی"
+  },
+  {
+    "en": "calabrian bergamot",
+    "fa": "برگاموت کالابریا"
+  },
+  {
+    "en": "moroccan jasmine",
+    "fa": "یاس مراکشی"
+  },
+  {
+    "en": "haitian vetiver",
+    "fa": "وترورهاییتی"
+  },
+  {
+    "en": "mexican chocolate",
+    "fa": "شکلات مکزیکی"
+  },
+  {
+    "en": "green notes",
+    "fa": "نت‌های سبز"
+  },
+  {
+    "en": "tarragon",
+    "fa": "ترخون"
+  },
+  {
+    "en": "sage",
+    "fa": "مریم گلی"
+  },
+  {
+    "en": "juniper",
+    "fa": "جونیپر"
+  },
+  {
+    "en": "clove",
+    "fa": "میخک"
+  },
+  {
+    "en": "bamboo",
+    "fa": "بامبو"
+  },
+  {
+    "en": "white rose",
+    "fa": "رز سفید"
+  },
+  {
+    "en": "blue rose",
+    "fa": "رز آبی"
+  },
+  {
+    "en": "bellflower",
+    "fa": "گل زنگوله‌ای"
+  },
+  {
+    "en": "santal",
+    "fa": "صندل"
+  },
+  {
+    "en": "plum",
+    "fa": "آلو"
+  },
+  {
+    "en": "tuberose",
+    "fa": "توبروز"
+  },
+  {
+    "en": "rangoon creeper",
+    "fa": "رنگون کریپر"
+  },
+  {
+    "en": "guatemalan cardamom",
+    "fa": "هل گواتمالا"
+  },
+  {
+    "en": "mahogany",
+    "fa": "مهوگانی"
+  },
+  {
+    "en": "myrrh",
+    "fa": "مر"
+  },
+  {
+    "en": "cedarwood",
+    "fa": "چوب سدر"
+  },
+  {
+    "en": "petitgrain",
+    "fa": "پتی‌گرین"
+  },
+  {
+    "en": "green tea",
+    "fa": "چای سبز"
+  },
+  {
+    "en": "galbanum",
+    "fa": "گلبانوم"
+  },
+  {
+    "en": "persimmon",
+    "fa": "خرمالو"
+  },
+  {
+    "en": "bay leaf",
+    "fa": "برگ بو"
+  },
+  {
+    "en": "benzoin",
+    "fa": "بنزوئین"
+  },
+  {
+    "en": "woody notes",
+    "fa": "نت‌های چوبی"
+  },
+  {
+    "en": "spices",
+    "fa": "ادویه"
+  },
+  {
+    "en": "praline",
+    "fa": "پرالین"
+  },
+  {
+    "en": "almond",
+    "fa": "بادام"
+  }
+]

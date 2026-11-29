@@ -1,2 +1,27 @@
+# محیط و وابستگی‌ها
 skills/
 node_modules/
+**/node_modules/
+package-lock.json
+yarn.lock
+
+# متغیرهای محیطی — هرگز commit نشود
+.env
+.env.local
+.env.*.local
+**/.env
+*.key
+
+# ورودی‌های کاربر و فایل‌های موقت
+upload/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# تصاویر حجیم (طبق مستر پرامپت در Git ذخیره نمی‌شوند)
+download/images/raw/
+!download/images/.gitkeep
+
+# خروجی‌های رندر موقت
+/tmp/

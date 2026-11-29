@@ -1,0 +1,82 @@
+[
+  {
+    "id": "dior",
+    "name": "Dior",
+    "mark": "D",
+    "description": "خانه مد فرانسوی، عطرهای لوکس و نوآور",
+    "country": "fr",
+    "count": 3
+  },
+  {
+    "id": "chanel",
+    "name": "Chanel",
+    "mark": "C",
+    "description": "نماد عطر کلاسیک فرانسوی و تجمل",
+    "country": "fr",
+    "count": 3
+  },
+  {
+    "id": "gucci",
+    "name": "Gucci",
+    "mark": "G",
+    "description": "برند ایتالیایی مدرن و جسور",
+    "country": "it",
+    "count": 1
+  },
+  {
+    "id": "tomford",
+    "name": "Tom Ford",
+    "mark": "TF",
+    "description": "عطرهای خاص و گرم آمریکایی",
+    "country": "us",
+    "count": 1
+  },
+  {
+    "id": "ysl",
+    "name": "Yves Saint Laurent",
+    "mark": "YSL",
+    "description": "جسارت و شیکی فرانسوی",
+    "country": "fr",
+    "count": 2
+  },
+  {
+    "id": "versace",
+    "name": "Versace",
+    "mark": "V",
+    "description": "جذابیت و درخشش ایتالیایی",
+    "country": "it",
+    "count": 2
+  },
+  {
+    "id": "creed",
+    "name": "Creed",
+    "mark": "CR",
+    "description": "عطرهای نجیب و دست‌ساز",
+    "country": "fr",
+    "count": 2
+  },
+  {
+    "id": "mfk",
+    "name": "Maison Francis Kurkdjian",
+    "mark": "MFK",
+    "description": "هنر عطرسازی معاصر فرانسوی",
+    "country": "fr",
+    "count": 1
+  },
+  {
+    "id": "xerjoff",
+    "name": "Xerjoff",
+    "mark": "XJ",
+    "description": "لوکس‌ترین عطرهای هنری ایتالیایی",
+    "country": "it",
+    "count": 1
+  },
+  {
+    "id": "amouage",
+    "name": "Amouage",
+    "mark": "AM",
+    "description": "گنجینه عطر عمانی شرقی",
+    "country": "om",
+    "count": 2
+  }
+]

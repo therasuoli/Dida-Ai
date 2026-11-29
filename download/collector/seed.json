@@ -1,0 +1,25 @@
+[
+  {
+    "_comment": "این فایل الگوی ساختار داده برای Dida AI Data Collector است. رکوردهای جدید مجاز را در همین ساختار اضافه کنید. اطلاعات باید واقعی و از منبع مجاز باشد.",
+    "id": "example-format-template",
+    "name_en": "Example Perfume Name (English)",
+    "name_fa": "نام فارسی عطر",
+    "brand": "Brand Name",
+    "brand_id": "brand-id",
+    "country": "fr",
+    "country_name": "فرانسه",
+    "year": 2020,
+    "perfumer": "Perfumer Name",
+    "concentration": "EDP",
+    "gender": "مردانه",
+    "olfactory_family": "چوبی معطر",
+    "top_notes": ["bergamot", "pepper"],
+    "heart_notes": ["lavender", "jasmine"],
+    "base_notes": ["cedar", "ambroxan"],
+    "description_fa": "توضیح فارسی کوتاه عطر.",
+    "image_url": null,
+    "source": "allowed_source",
+    "retrieved_at": "2026-01-01T00:00:00.000Z",
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  }
+]

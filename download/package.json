@@ -1,0 +1,21 @@
+{
+  "name": "dida-ai",
+  "version": "1.0.0",
+  "description": "Dida AI — دستیار هوشمند کشف و شناسایی عطر | توسعه: هادی رسولی",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node ../scripts/test_dida.js"
+  },
+  "keywords": ["perfume", "ai", "gemini", "fragrance", "dida", "rtl", "persian"],
+  "author": "هادی رسولی (Hadi Rasouli)",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^0.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

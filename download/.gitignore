@@ -1,0 +1,20 @@
+# وابستگی‌ها
+node_modules/
+package-lock.json
+yarn.lock
+
+# متغیرهای محیطی — هرگز commit نشود
+.env
+.env.local
+.env.*.local
+*.key
+
+# خروجی و کش
+*.log
+.cache/
+.DS_Store
+Thumbs.db
+
+# تصاویر حجیم (طبق مستر پرامپت، در Git ذخیره نمی‌شوند)
+download/images/raw/
+!download/images/.gitkeep
