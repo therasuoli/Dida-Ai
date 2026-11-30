@@ -4,12 +4,14 @@
   "developer": "هادی رسولی",
   "slogan": "دنیای رایحه‌ها، هوشمندتر از همیشه.",
   "version": "1.0.0",
-  "generated_at": "2026-11-29T23:44:32.217Z",
+  "generated_at": "2026-11-30T18:22:02.518Z",
   "perfume_count": 42,
   "brand_count": 10,
   "country_count": 10,
-  "note_count": 136,
+  "note_count": 201,
   "license": "MIT",
   "source_note": "داده‌ها بر اساس منابع عمومی مجاز (Fragrantica و مراجع تخصصی عطر) گردآوری و به‌صورت دستی اعتبارسنجی شده‌اند. تصاویر در فضای ذخیره‌سازی مجاز نگهداری می‌شوند و فقط URL/متادیتا در این فایل ثبت شده است.",
-  "last_collector_run": "2026-11-29T23:44:32.217Z"
+  "last_collector_run": "2026-11-30T18:22:02.518Z",
+  "fragrantica_enriched": true,
+  "fragrantica_enriched_at": "2026-11-30T18:22:02.518Z"
 }

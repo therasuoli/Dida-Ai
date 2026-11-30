@@ -94,6 +94,99 @@ function normalizeRecord(r){
   };
 }
 
+/* ============================================================
+ * استخراج از Fragrantica (غنی‌سازی عکس + نت + توضیحات)
+ * مسیر اصلی: curl با UA مرورگر + cookie jar (عبور از Cloudflare).
+ * وابستگی‌ها:
+ *  - curl (Linux/macOS/Windows 10+ به‌صورت پیش‌فرض موجود است)
+ *  - obscura (مرورگر اجنت stealth) برای resolve URL (fragrantica_resolve.js)
+ *    و fallback markdown برای صفحاتی که نت‌ها JS-rendered هستند.
+ * فعال‌سازی: DIDA_FRAGRANTICA_ENRICH=true
+ * ============================================================ */
+const { execFileSync } = require("child_process");
+const FRAG_COOKIE = process.env.DIDA_FRAG_COOKIE || "/tmp/frag.cookies";
+const FRAG_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+
+function curlPage(url){
+  try { return execFileSync("curl", ["-s","-m","25","-A",FRAG_UA,"-b",FRAG_COOKIE,"-c",FRAG_COOKIE,"-H","Accept-Language: en-US,en;q=0.9", url], { encoding:"utf8", maxBuffer:20*1024*1024, timeout:30000 }); }
+  catch(e){ return ""; }
+}
+function stripTagsFrag(html){
+  return html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ")
+    .replace(/<[^>]+>/g," ").replace(/&amp;/gi,"&").replace(/&[a-z]+;/gi," ").replace(/\s+/g," ").trim();
+}
+// استخراج فیلدها از HTML صفحه‌ی عطر Fragrantica
+function fragranticaExtract(html, url){
+  const text = stripTagsFrag(html);
+  // بلوک توضیحات: «[Name] by [Brand] is a/an ... fragrance for ... base notes are ....»
+  const dm = text.match(/([A-Z][^.]*? by [^.]+? is an? [^.]+? fragrance for \w+\.[\s\S]*?base notes are [^.]+\.)/);
+  let desc = dm ? dm[1].replace(/\s+/g," ").replace(/^[A-Z]\s*\)\s+/,"").replace(/^Ctrl\s*K\s*/i,"").trim() : "";
+  const rx = re => { const m = desc.match(re); return m ? m[1].trim() : ""; };
+  const sp = s => s ? s.split(/,\s*|\s+and\s+/).map(x=>x.trim()).filter(Boolean) : [];
+  // عکس اصلی: dark-375x500.<id>.webp
+  const numId = (url.match(/-(\d+)\.html$/) || [,""])[1];
+  const imgs = html.match(/https:\/\/fimgs\.net\/mdimg\/perfume-thumbs\/[^"') ]+\.(?:webp|jpe?g|png)/gi) || [];
+  let img = "";
+  if(numId) img = imgs.find(u=>u.includes("375x500."+numId)&&/\.webp$/i.test(u)) || imgs.find(u=>u.includes("375x500."+numId)) || "";
+  if(!img) img = imgs.find(u=>/dark-375x500/.test(u)) || imgs.find(u=>/375x500/.test(u)) || imgs[0] || "";
+  // نگاشت جنسیت
+  let genderFa = "";
+  if(/women and men|men and women|unisex/i.test(desc)) genderFa = "مشترک";
+  else if(/for women/i.test(desc)) genderFa = "زنانه";
+  else if(/for men/i.test(desc)) genderFa = "مردانه";
+  return {
+    description_en: desc,
+    family_en: rx(/is an? ([^.]+?) fragrance for/),
+    gender_en: rx(/fragrance for (\w+)/),
+    gender_fa: genderFa,
+    year: rx(/launched in (\d{4})/),
+    perfumer: rx(/nose behind this fragrance is ([^.]+)/) || rx(/was created by ([^.]+)/),
+    top_notes: sp(rx(/Top notes? (?:is|are) ([^;]+);/)),
+    heart_notes: sp(rx(/(?:middle|heart) notes are ([^;]+);/)),
+    base_notes: sp(rx(/base notes are ([^.]+)\./)),
+    image_url: img
+  };
+}
+// غنی‌سازی عطرها از Fragrantica (برای موارد ناقص یا refresh)
+async function enrichFromFragantica(perfumes){
+  const urlMapPath = path.join(__dirname, "..", "data", "fragrantica-url-map.json");
+  let urlMap = {};
+  try { urlMap = JSON.parse(fs.readFileSync(urlMapPath, "utf8")); }
+  catch(e){ console.log("  (fragrantica-url-map.json یافت نشد — ابتدا scripts/fragrantica_resolve.js را اجرا کنید)"); return perfumes; }
+  const IMG_DIR = path.join(__dirname, "..", "images", "perfumes");
+  fs.mkdirSync(IMG_DIR, { recursive:true });
+  let enriched = 0;
+  for(const p of perfumes){
+    const url = urlMap[p.id];
+    if(!url) continue;
+    if(p.image_url && p.description_en && (p.top_notes||[]).length) continue; // رد کردن موارد کامل
+    const html = curlPage(url);
+    if(!html || html.length < 5000 || /just a moment/i.test(html)){ console.log("  [skip] "+p.id+" (challenge/empty)"); continue; }
+    const e = fragranticaExtract(html, url);
+    if(e.image_url){
+      p.image_url = e.image_url;
+      const ext = (e.image_url.match(/\.(webp|jpe?g|png)$/i) || [,"webp"])[1].toLowerCase();
+      p.image_local = "images/perfumes/"+p.id+"."+ext;
+      try { const res = await fetch(e.image_url, { headers:{ Referer:"https://www.fragrantica.com/" } });
+        if(res.ok){ const buf = Buffer.from(await res.arrayBuffer()); if(buf.length>500) fs.writeFileSync(path.join(IMG_DIR,p.id+"."+ext), buf); } }
+      catch(_){}
+    }
+    if(e.description_en) p.description_en = e.description_en;
+    if(e.family_en) p.family_en = e.family_en;
+    if(e.gender_fa) p.gender = e.gender_fa;
+    if(e.year) p.year = parseInt(e.year,10) || p.year;
+    if(e.perfumer) p.perfumer = e.perfumer;
+    if((e.top_notes||[]).length){ p.top_notes = e.top_notes; p.heart_notes = e.heart_notes; p.base_notes = e.base_notes; }
+    p.fragrantica_url = url;
+    p.source = "Fragrantica (curl extraction)";
+    p.updated_at = new Date().toISOString();
+    enriched++;
+    console.log("  [enriched] "+p.id+" — img:"+(e.image_url?"Y":"N")+" notes:"+((e.top_notes||[]).length+(e.heart_notes||[]).length+(e.base_notes||[]).length));
+  }
+  console.log("  غنی‌سازی Fragrantica: "+enriched+" عطر");
+  return perfumes;
+}
+
 // --- اجرای اصلی ---
 async function main(){
   console.log("Dida AI Data Collector — شروع");
@@ -115,26 +208,30 @@ async function main(){
   }
   // ۵. ترجمه (در صورت داشتن کلید)
   const translated = await translateDescriptions(validated);
+  // ۵b. غنی‌سازی از Fragrantica (عکس + نت + توضیحات) — اگر DIDA_FRAGRANTICA_ENRICH=true
+  const final = process.env.DIDA_FRAGRANTICA_ENRICH === "true" ? await enrichFromFragantica(translated) : translated;
   // ۶. ذخیره
-  save("perfumes.json", translated);
+  save("perfumes.json", final);
   // ۷. به‌روزرسانی log و metadata
   const log = {
     last_run: new Date().toISOString(),
     status: "success",
     added: fresh.length,
-    updated: translated.filter(p=>p.updated_at && p.updated_at.startsWith(new Date().toISOString().slice(0,10))).length,
+    updated: final.filter(p=>p.updated_at && p.updated_at.startsWith(new Date().toISOString().slice(0,10))).length,
     duplicates_removed: removed,
     incomplete,
-    total: translated.length,
+    total: final.length,
+    fragrantica_enriched: process.env.DIDA_FRAGRANTICA_ENRICH === "true",
     notes: fresh.length?("دریافت‌شده از منبع مجاز + داده‌ی محلی"):"فقط داده‌ی محلی — منبع خارجی تنظیم نشده"
   };
   save("update-log.json", log);
   const meta = load("metadata.json");
   meta.generated_at = new Date().toISOString();
-  meta.perfume_count = translated.length;
+  meta.perfume_count = final.length;
   meta.last_collector_run = log.last_run;
+  if(process.env.DIDA_FRAGRANTICA_ENRICH === "true"){ meta.fragrantica_enriched = true; meta.fragrantica_enriched_at = log.last_run; }
   save("metadata.json", meta);
-  console.log("پایان. کل: "+translated.length+" عطر، ناقص: "+incomplete);
+  console.log("پایان. کل: "+final.length+" عطر، ناقص: "+incomplete);
 }
 
 main().catch(e=>{ console.error("خطای جمع‌آور:", e); process.exit(1); });

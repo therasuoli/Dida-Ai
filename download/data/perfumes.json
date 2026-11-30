@@ -13,27 +13,30 @@
     "gender": "مردانه",
     "olfactory_family": "چوبی معطر",
     "top_notes": [
-      "Calabrian bergamot",
-      "pepper"
+      "Bergamot"
     ],
     "heart_notes": [
-      "Sichuan pepper",
-      "lavender",
-      "star anise",
-      "nutmeg"
+      "Sichuan Pepper",
+      "Lavender",
+      "Star Anise",
+      "Nutmeg"
     ],
     "base_notes": [
-      "ambroxan",
-      "cedar",
-      "labdanum"
+      "Ambroxan",
+      "Vanilla"
     ],
     "description_fa": "عطری تازه و تلخ با امضای آمبروکسان قدرتمند؛ ماندگاری و پخش بو بسیار بالا، مناسب مردان جسور.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.48100.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.509Z",
     "views": 9800,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/dior-sauvage-edp.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Dior/Sauvage-Eau-de-Parfum-48100.html",
+    "description_en": "Sauvage Eau de Parfum by Dior is a Oriental Fougere fragrance for men. Sauvage Eau de Parfum was launched in 2018. The nose behind this fragrance is François Demachy. Top note is Bergamot; middle notes are Sichuan Pepper, Lavender, Star Anise and Nutmeg; base notes are Ambroxan and Vanilla.",
+    "family_en": "Oriental Fougere",
+    "gender_en": "men"
   },
   {
     "id": "dior-sauvage-edt",
@@ -50,26 +53,34 @@
     "olfactory_family": "چوبی معطر",
     "top_notes": [
       "Calabrian bergamot",
-      "pepper"
+      "Pepper"
     ],
     "heart_notes": [
-      "Sichuan pepper",
-      "lavender",
-      "star anise",
-      "nutmeg"
+      "Sichuan Pepper",
+      "Lavender",
+      "Pink Pepper",
+      "Vetiver",
+      "Patchouli",
+      "Geranium",
+      "elemi"
     ],
     "base_notes": [
-      "ambroxan",
-      "cedar",
-      "labdanum"
+      "Ambroxan",
+      "Cedar",
+      "Labdanum"
     ],
     "description_fa": "نسخه سبک‌تر و مرکباتی‌تر سواژ با تمرکز روی تازگی؛ مناسب استفاده روزانه.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.31861.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 8700,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/dior-sauvage-edt.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Dior/Sauvage-31861.html",
+    "description_en": "Sauvage by Dior is a Aromatic Fougere fragrance for men. Sauvage was launched in 2015. The nose behind this fragrance is François Demachy. Top notes are Calabrian bergamot and Pepper; middle notes are Sichuan Pepper, Lavender, Pink Pepper, Vetiver, Patchouli, Geranium and elemi; base notes are Ambroxan, Cedar and Labdanum.",
+    "family_en": "Aromatic Fougere",
+    "gender_en": "men"
   },
   {
     "id": "bleu-de-chanel-edp",
@@ -85,29 +96,41 @@
     "gender": "مردانه",
     "olfactory_family": "چوبی معطر",
     "top_notes": [
-      "grapefruit",
-      "lemon",
-      "mint"
+      "Grapefruit",
+      "Lemon",
+      "Mint",
+      "Bergamot",
+      "Pink Pepper",
+      "Aldehydes",
+      "Coriander"
     ],
     "heart_notes": [
-      "ginger",
-      "nutmeg",
-      "jasmine",
-      "Iso E Super"
+      "Ginger",
+      "Jasmine",
+      "Nutmeg",
+      "Melon"
     ],
     "base_notes": [
-      "incense",
-      "vetiver",
-      "cedar",
-      "sandalwood"
+      "Incense",
+      "Amber",
+      "Cedar",
+      "Sandalwood",
+      "Amberwood",
+      "Patchouli",
+      "Labdanum"
     ],
     "description_fa": "عطر رسمی و بالغ با ترکیب مرکبات، چوب و عود؛ انتخابی ایده‌آل برای محیط کاری و موقعیت رسمی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.25967.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 9100,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/bleu-de-chanel-edp.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Chanel/Bleu-de-Chanel-Eau-de-Parfum-25967.html",
+    "description_en": "Bleu de Chanel Eau de Parfum by Chanel is a Woody Aromatic fragrance for men. Bleu de Chanel Eau de Parfum was launched in 2014. The nose behind this fragrance is Jacques Polge. Top notes are Grapefruit, Lemon, Mint, Bergamot, Pink Pepper, Aldehydes and Coriander; middle notes are Ginger, Jasmine, Nutmeg and Melon; base notes are Incense, Amber, Cedar, Sandalwood, Amberwood, Patchouli and Labdanum.",
+    "family_en": "Woody Aromatic",
+    "gender_en": "men"
   },
   {
     "id": "chanel-no5-edp",
@@ -123,30 +146,41 @@
     "gender": "زنانه",
     "olfactory_family": "آلدهیدی گل‌دار",
     "top_notes": [
-      "aldehydes",
-      "ylang-ylang",
-      "neroli",
-      "bergamot"
+      "Aldehydes",
+      "Ylang-Ylang",
+      "Neroli",
+      "Bergamot",
+      "Lemon"
     ],
     "heart_notes": [
-      "iris",
-      "jasmine",
-      "rose",
-      "lily of the valley"
+      "Iris",
+      "Jasmine",
+      "Rose",
+      "Orris Root",
+      "Lily-of-the-Valley"
     ],
     "base_notes": [
-      "vetiver",
-      "sandalwood",
-      "vanilla",
-      "musk"
+      "Civet",
+      "Musk",
+      "Sandalwood",
+      "Amber",
+      "Moss",
+      "Vanilla",
+      "Vetiver",
+      "Patchouli"
     ],
     "description_fa": "افسانه‌ای‌ترین عطر زنانه جهان؛ ترکیب گل‌ها و آلدهیدها که نماد تجمل است.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.28711.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 7600,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/chanel-no5-edp.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Chanel/Chanel-No-5-Parfum-28711.html",
+    "description_en": "Chanel No 5 Parfum by Chanel is a Floral Aldehyde fragrance for women. Chanel No 5 Parfum was launched in 1921. The nose behind this fragrance is Ernest Beaux. Top notes are Aldehydes, Ylang-Ylang, Neroli, Bergamot and Lemon; middle notes are Iris, Jasmine, Rose, Orris Root and Lily-of-the-Valley; base notes are Civet, Musk, Sandalwood, Amber, Moss, Vanilla, Vetiver and Patchouli.",
+    "family_en": "Floral Aldehyde",
+    "gender_en": "women"
   },
   {
     "id": "creed-aventus",
@@ -157,35 +191,41 @@
     "country": "fr",
     "country_name": "فرانسه",
     "year": 2010,
-    "perfumer": "Erwin Creed",
+    "perfumer": "Jean-Christophe Hérault and Erwin Creed",
     "concentration": "EDP",
     "gender": "مردانه",
     "olfactory_family": "شیپر میوه‌ای",
     "top_notes": [
-      "pineapple",
-      "bergamot",
-      "black currant",
-      "apple"
+      "Bergamot",
+      "Black Currant",
+      "Apple",
+      "Lemon",
+      "Pink Pepper"
     ],
     "heart_notes": [
-      "birch",
-      "patchouli",
-      "moroccan jasmine",
-      "oakmoss"
+      "Pineapple",
+      "Patchouli",
+      "Moroccan Jasmine"
     ],
     "base_notes": [
-      "musk",
-      "oakmoss",
-      "vanilla",
-      "ambergris"
+      "Birch",
+      "Musk",
+      "oak moss",
+      "Cedarwood",
+      "Ambroxan"
     ],
     "description_fa": "عطر مردانه میوه‌ای-چوبی با آناناس شاخص؛ نماد موفقیت و جسارت.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.9828.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 10400,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/creed-aventus.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Creed/Aventus-9828.html",
+    "description_en": "Aventus by Creed is a Chypre Fruity fragrance for men. Aventus was launched in 2010. Aventus was created by Jean-Christophe Hérault and Erwin Creed. Top notes are Bergamot, Black Currant, Apple, Lemon and Pink Pepper; middle notes are Pineapple, Patchouli and Moroccan Jasmine; base notes are Birch, Musk, oak moss, Cedarwood and Ambroxan.",
+    "family_en": "Chypre Fruity",
+    "gender_en": "men"
   },
   {
     "id": "tomford-blackorchid",
@@ -196,35 +236,51 @@
     "country": "us",
     "country_name": "آمریکا",
     "year": 2006,
-    "perfumer": "Givaudan",
+    "perfumer": "David Apel and Pierre Negrin",
     "concentration": "EDP",
-    "gender": "مشترک",
+    "gender": "زنانه",
     "olfactory_family": "گرم ادویه‌ای",
     "top_notes": [
-      "truffle",
-      "gardenia",
-      "black currant",
-      "ylang-ylang"
+      "Truffle",
+      "Gardenia",
+      "Black Currant",
+      "Ylang-Ylang",
+      "Jasmine",
+      "Bergamot",
+      "Mandarin Orange",
+      "Amalfi Lemon"
     ],
     "heart_notes": [
-      "orchid",
-      "spices",
-      "lotus"
+      "Orchid",
+      "Spices",
+      "Gardenia",
+      "Fruity Notes",
+      "Ylang-Ylang",
+      "Jasmine",
+      "Lotus"
     ],
     "base_notes": [
       "Mexican chocolate",
-      "patchouli",
-      "vetiver",
-      "incense",
-      "sandalwood"
+      "Patchouli",
+      "Vanille",
+      "Incense",
+      "Amber",
+      "Sandalwood",
+      "Vetiver",
+      "White Musk"
     ],
     "description_fa": "عطر تاریک، شیرین و گرم با شکلات و ترافل؛ مناسب شب‌های سرد زمستانی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.1018.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 6900,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/tomford-blackorchid.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Tom-Ford/Black-Orchid-1018.html",
+    "description_en": "Black Orchid by Tom Ford is a Oriental Floral fragrance for women. Black Orchid was launched in 2006. Black Orchid was created by David Apel and Pierre Negrin. Top notes are Truffle, Gardenia, Black Currant, Ylang-Ylang, Jasmine, Bergamot, Mandarin Orange and Amalfi Lemon; middle notes are Orchid, Spices, Gardenia, Fruity Notes, Ylang-Ylang, Jasmine and Lotus; base notes are Mexican chocolate, Patchouli, Vanille, Incense, Amber, Sandalwood, Vetiver and White Musk.",
+    "family_en": "Oriental Floral",
+    "gender_en": "women"
   },
   {
     "id": "versace-eros",
@@ -235,33 +291,39 @@
     "country": "it",
     "country_name": "ایتالیا",
     "year": 2012,
-    "perfumer": "Aurélien Guichard",
+    "perfumer": "Aurélien Guichard",
     "concentration": "EDT",
     "gender": "مردانه",
     "olfactory_family": "آروماتیک فونر",
     "top_notes": [
-      "mint",
-      "green apple",
-      "lemon"
+      "Mint",
+      "Green Apple",
+      "Lemon"
     ],
     "heart_notes": [
-      "tonka bean",
-      "geranium",
-      "ambroxan"
+      "Tonka Bean",
+      "Ambroxan",
+      "Geranium"
     ],
     "base_notes": [
-      "vanilla",
-      "vetiver",
-      "oakmoss",
-      "cedar"
+      "Madagascar Vanilla",
+      "Virginian Cedar",
+      "Atlas Cedar",
+      "Vetiver",
+      "Oakmoss"
     ],
     "description_fa": "عطر شیرین و تازه با ترکیب نعناع، سیب و وانیل؛ جوان‌پسند و مناسب مهمانی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.16657.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 8300,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/versace-eros.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Versace/Eros-16657.html",
+    "description_en": "Eros by Versace is a Aromatic Fougere fragrance for men. Eros was launched in 2012. The nose behind this fragrance is Aurélien Guichard. Top notes are Mint, Green Apple and Lemon; middle notes are Tonka Bean, Ambroxan and Geranium; base notes are Madagascar Vanilla, Virginian Cedar, Atlas Cedar, Vetiver and Oakmoss.",
+    "family_en": "Aromatic Fougere",
+    "gender_en": "men"
   },
   {
     "id": "ysl-lnlh",
@@ -272,29 +334,34 @@
     "country": "fr",
     "country_name": "فرانسه",
     "year": 2009,
-    "perfumer": "Anne Flipo",
+    "perfumer": "Anne Flipo, Pierre Wargnye and Dominique Ropion",
     "concentration": "EDT",
     "gender": "مردانه",
     "olfactory_family": "چوبی ادویه‌ای",
     "top_notes": [
-      "cardamom",
-      "bergamot"
+      "Cardamom"
     ],
     "heart_notes": [
-      "lavender",
-      "cedar"
+      "Lavender",
+      "Virginia Cedar",
+      "Bergamot"
     ],
     "base_notes": [
-      "vetiver",
-      "caraway"
+      "Vetiver",
+      "Caraway"
     ],
     "description_fa": "عطر اغواکننده و گرم با هل و اسطوخودوس؛ انتخاب شبانه محبوب.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.5521.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 7200,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/ysl-lnlh.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Yves-Saint-Laurent/La-Nuit-de-l-Homme-5521.html",
+    "description_en": "La Nuit de l'Homme by Yves Saint Laurent is a Woody Spicy fragrance for men. La Nuit de l'Homme was launched in 2009. La Nuit de l'Homme was created by Anne Flipo, Pierre Wargnye and Dominique Ropion. Top note is Cardamom; middle notes are Lavender, Virginia Cedar and Bergamot; base notes are Vetiver and Caraway.",
+    "family_en": "Woody Spicy",
+    "gender_en": "men"
   },
   {
     "id": "mfk-br540",
@@ -310,24 +377,30 @@
     "gender": "مشترک",
     "olfactory_family": "کهربایی گل‌دار",
     "top_notes": [
-      "saffron",
-      "jasmine"
+      "Saffron",
+      "Jasmine"
     ],
     "heart_notes": [
-      "amberwood",
-      "ambergris"
+      "Amberwood",
+      "Ambergris",
+      "Hedione"
     ],
     "base_notes": [
-      "fir resin",
-      "cedar"
+      "Fir Resin",
+      "Cedar",
+      "Sugar",
+      "Ambroxan",
+      "Oakmoss"
     ],
     "description_fa": "عطر منحصربه‌فرد و درخشان با زعفران و کهربا؛ پخش بو شگفت‌انگیز.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.33519.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 9900,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/mfk-br540.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Maison-Francis-Kurkdjian/Baccarat-Rouge-540-33519.html"
   },
   {
     "id": "gucci-bloom",
@@ -343,23 +416,26 @@
     "gender": "زنانه",
     "olfactory_family": "گل‌دار",
     "top_notes": [
-      "Rangoon creeper",
-      "jasmine"
+      "Jasmine"
     ],
     "heart_notes": [
-      "tuberose"
+      "Tuberose"
     ],
     "base_notes": [
-      "jasmine",
-      "tuberose"
+      "Rangoon Creeper"
     ],
     "description_fa": "عطر کاملاً گل‌دار زنانه با توبروز و یاس؛ تازه، زنانه و رمانتیک.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.44894.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 5400,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/gucci-bloom.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Gucci/Gucci-Bloom-44894.html",
+    "description_en": "Gucci Bloom by Gucci is a Floral fragrance for women. Gucci Bloom was launched in 2017.",
+    "family_en": "Floral",
+    "gender_en": "women"
   },
   {
     "id": "adg",
@@ -370,34 +446,53 @@
     "country": "it",
     "country_name": "ایتالیا",
     "year": 1996,
-    "perfumer": "Alberto Morillas",
+    "perfumer": "Alberto Morillas, Annick Menardo and Christian Dussoulier",
     "concentration": "EDT",
     "gender": "مردانه",
     "olfactory_family": "آبی",
     "top_notes": [
-      "marine accord",
-      "bergamot",
-      "neroli",
-      "tangerine"
+      "Lime",
+      "Lemon",
+      "Bergamot",
+      "Jasmine",
+      "Orange",
+      "Mandarin Orange",
+      "Neroli"
     ],
     "heart_notes": [
-      "rosemary",
-      "persimmon",
-      "nutmeg",
-      "violet leaf"
+      "Sea Notes",
+      "Jasmine",
+      "Calone",
+      "Rosemary",
+      "Peach",
+      "Freesia",
+      "Hiacynth",
+      "Cyclamen",
+      "Violet",
+      "Coriander",
+      "Rose",
+      "Nutmeg",
+      "Mignonette"
     ],
     "base_notes": [
-      "patchouli",
-      "cedar",
-      "white musk"
+      "White Musk",
+      "Cedar",
+      "Oakmoss",
+      "Patchouli",
+      "Amber"
     ],
     "description_fa": "عطر آبی کلاسیک مردانه با الهام از ساحل مدیترانه؛ سبک و تازه.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.410.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 11200,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/adg.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Giorgio-Armani/Acqua-di-Gio-410.html",
+    "description_en": "Acqua di Gio by Giorgio Armani is a Aromatic Aquatic fragrance for men. Acqua di Gio was launched in 1996. Acqua di Gio was created by Alberto Morillas, Annick Menardo and Christian Dussoulier. Top notes are Lime, Lemon, Bergamot, Jasmine, Orange, Mandarin Orange and Neroli; middle notes are Sea Notes, Jasmine, Calone, Rosemary, Peach, Freesia, Hiacynth, Cyclamen, Violet, Coriander, Rose, Nutmeg and Mignonette; base notes are White Musk, Cedar, Oakmoss, Patchouli and Amber.",
+    "family_en": "Aromatic Aquatic",
+    "gender_en": "men"
   },
   {
     "id": "jpg-lemale",
@@ -413,30 +508,36 @@
     "gender": "مردانه",
     "olfactory_family": "فونر",
     "top_notes": [
-      "mint",
-      "lavender",
-      "bergamot",
-      "cardamom"
+      "Lavender",
+      "Mint",
+      "Cardamom",
+      "Bergamot",
+      "Artemisia"
     ],
     "heart_notes": [
-      "orange blossom",
-      "cinnamon",
-      "cumin"
+      "Cinnamon",
+      "Orange Blossom",
+      "Caraway"
     ],
     "base_notes": [
-      "vanilla",
-      "tonka bean",
-      "sandalwood",
-      "cedar",
-      "amber"
+      "Vanilla",
+      "Tonka Bean",
+      "Amber",
+      "Sandalwood",
+      "Cedar"
     ],
     "description_fa": "عطر مردانه شیرین و گرم با وانیل و اسطوخودوس؛ کلاسیک محبوب.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.430.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 8800,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/jpg-lemale.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Jean-Paul-Gaultier/Le-Male-430.html",
+    "description_en": "Le Male by Jean Paul Gaultier is a Oriental Fougere fragrance for men. Le Male was launched in 1995. The nose behind this fragrance is Francis Kurkdjian. Top notes are Lavender, Mint, Cardamom, Bergamot and Artemisia; middle notes are Cinnamon, Orange Blossom and Caraway; base notes are Vanilla, Tonka Bean, Amber, Sandalwood and Cedar.",
+    "family_en": "Oriental Fougere",
+    "gender_en": "men"
   },
   {
     "id": "azzaro-chrome",
@@ -447,35 +548,44 @@
     "country": "fr",
     "country_name": "فرانسه",
     "year": 1996,
-    "perfumer": "Gérard Anthony",
+    "perfumer": "Gerard Haury",
     "concentration": "EDT",
     "gender": "مردانه",
     "olfactory_family": "آبی",
     "top_notes": [
-      "grapefruit",
-      "bergamot",
-      "lemon",
-      "neroli"
+      "Lemon",
+      "Rosemary",
+      "Bergamot",
+      "Neroli",
+      "Pineapple"
     ],
     "heart_notes": [
-      "cyclamen",
-      "rosemary",
-      "coriander",
-      "jasmine"
+      "Jasmine",
+      "Oakmoss",
+      "Cyclamen",
+      "Coriander"
     ],
     "base_notes": [
-      "cedar",
-      "cardamom",
-      "musk",
-      "mate"
+      "Musk",
+      "Oakmoss",
+      "Cedar",
+      "Sandalwood",
+      "Cardamom",
+      "Brazilian Rosewood",
+      "Tonka Bean"
     ],
     "description_fa": "عطر آبی تازه و پاک‌کننده؛ مناسب صبح و هوای گرم.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.788.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 4300,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/azzaro-chrome.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Azzaro/Chrome-788.html",
+    "description_en": "Reviews ( 834 ) Chrome by Azzaro is a Citrus Aromatic fragrance for men. Chrome was launched in 1996. The nose behind this fragrance is Gerard Haury. Top notes are Lemon, Rosemary, Bergamot, Neroli and Pineapple; middle notes are Jasmine, Oakmoss, Cyclamen and Coriander; base notes are Musk, Oakmoss, Cedar, Sandalwood, Cardamom, Brazilian Rosewood and Tonka Bean.",
+    "family_en": "Citrus Aromatic",
+    "gender_en": "men"
   },
   {
     "id": "pr-1million",
@@ -486,33 +596,38 @@
     "country": "fr",
     "country_name": "فرانسه",
     "year": 2008,
-    "perfumer": "Christophe Raynaud",
+    "perfumer": "Christophe Raynaud, Olivier Pescheux and Michel Girard",
     "concentration": "EDT",
     "gender": "مردانه",
     "olfactory_family": "ادویه‌ای چرمی",
     "top_notes": [
-      "blood mandarin",
-      "grapefruit",
-      "peppermint"
+      "Blood Mandarin",
+      "Grapefruit",
+      "Mint"
     ],
     "heart_notes": [
-      "rose",
-      "cinnamon",
-      "spice"
+      "Cinnamon",
+      "Spicy Notes",
+      "Rose"
     ],
     "base_notes": [
-      "amber",
-      "tonka bean",
-      "patchouli",
-      "leather"
+      "Amber",
+      "Leather",
+      "Woody Notes",
+      "Indian Patchouli"
     ],
     "description_fa": "عطر شیرین، گرم و چرمی با رز و کهربا؛ جسور و توجه‌برانگیز.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.3747.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 7900,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/pr-1million.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Rabanne/1-Million-3747.html",
+    "description_en": "1 Million by Rabanne is a Woody Spicy fragrance for men. 1 Million was launched in 2008. 1 Million was created by Christophe Raynaud, Olivier Pescheux and Michel Girard. Top notes are Blood Mandarin, Grapefruit and Mint; middle notes are Cinnamon, Spicy Notes and Rose; base notes are Amber, Leather, Woody Notes and Indian Patchouli.",
+    "family_en": "Woody Spicy",
+    "gender_en": "men"
   },
   {
     "id": "dg-lightblue",
@@ -528,28 +643,33 @@
     "gender": "زنانه",
     "olfactory_family": "گل‌دار میوه‌ای",
     "top_notes": [
-      "lemon",
-      "apple",
-      "cedar",
-      "bellflower"
+      "Sicilian Lemon",
+      "Apple",
+      "Cedar",
+      "Bellflower"
     ],
     "heart_notes": [
-      "bamboo",
-      "white rose",
-      "jasmine"
+      "Bamboo",
+      "Jasmine",
+      "White Rose"
     ],
     "base_notes": [
-      "cedar",
-      "musk",
-      "amber"
+      "Cedar",
+      "Musk",
+      "Amber"
     ],
     "description_fa": "عطر تازه و خنک زنانه با مرکبات سیسیلی؛ تداعی‌کننده تابستان.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.485.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 6700,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/dg-lightblue.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Dolce-Gabbana/Light-Blue-485.html",
+    "description_en": "Light Blue by Dolce&Gabbana is a Floral Fruity fragrance for women. Light Blue was launched in 2001. The nose behind this fragrance is Olivier Cresp. Top notes are Sicilian Lemon, Apple, Cedar and Bellflower; middle notes are Bamboo, Jasmine and White Rose; base notes are Cedar, Musk and Amber.",
+    "family_en": "Floral Fruity",
+    "gender_en": "women"
   },
   {
     "id": "ck-eternity",
@@ -559,38 +679,47 @@
     "brand_id": "ck",
     "country": "us",
     "country_name": "آمریکا",
-    "year": 1988,
-    "perfumer": "Sophia Grojsman",
+    "year": 1990,
+    "perfumer": "Carlos Benaïm",
     "concentration": "EDT",
     "gender": "مردانه",
     "olfactory_family": "آروماتیک",
     "top_notes": [
-      "lemon",
-      "bergamot",
-      "green notes",
-      "tarragon"
+      "Lavender",
+      "Lemon",
+      "Bergamot",
+      "Mandarin Orange"
     ],
     "heart_notes": [
-      "sage",
-      "geranium",
-      "coriander",
-      "lavender",
-      "juniper"
+      "Sage",
+      "Juniper Berries",
+      "Basil",
+      "Geranium",
+      "Jasmine",
+      "Coriander",
+      "Orange Blossom",
+      "Lily-of-the-Valley",
+      "Lily"
     ],
     "base_notes": [
-      "sandalwood",
-      "amber",
-      "musk",
-      "cedar",
-      "vetiver"
+      "Sandalwood",
+      "Musk",
+      "Vetiver",
+      "Brazilian Rosewood",
+      "Amber"
     ],
     "description_fa": "عطر کلاسیک رمانتیک مردانه با مرکبات و چوب‌ها؛ آرام و متین.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.258.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 3200,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/ck-eternity.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Calvin-Klein/Eternity-For-Men-258.html",
+    "description_en": "Reviews ( 680 ) Eternity For Men by Calvin Klein is a Aromatic Fougere fragrance for men. Eternity For Men was launched in 1990. The nose behind this fragrance is Carlos Benaïm. Top notes are Lavender, Lemon, Bergamot and Mandarin Orange; middle notes are Sage, Juniper Berries, Basil, Geranium, Jasmine, Coriander, Orange Blossom, Lily-of-the-Valley and Lily; base notes are Sandalwood, Musk, Vetiver, Brazilian Rosewood and Amber.",
+    "family_en": "Aromatic Fougere",
+    "gender_en": "men"
   },
   {
     "id": "boss-bottled",
@@ -601,32 +730,42 @@
     "country": "de",
     "country_name": "آلمان",
     "year": 1998,
-    "perfumer": "Annick Menardo",
+    "perfumer": "Annick Menardo and Christian Dussoulier",
     "concentration": "EDT",
     "gender": "مردانه",
     "olfactory_family": "چوبی ادویه‌ای",
     "top_notes": [
-      "apple",
-      "citrus"
+      "Apple",
+      "Plum",
+      "Bergamot",
+      "Lemon",
+      "Oakmoss",
+      "Geranium"
     ],
     "heart_notes": [
-      "cinnamon",
-      "cloves",
-      "cardamom"
+      "Cinnamon",
+      "Mahogany",
+      "Carnation"
     ],
     "base_notes": [
-      "cedar",
-      "sandalwood",
-      "vanilla",
-      "vetiver"
+      "Vanilla",
+      "Sandalwood",
+      "Cedar",
+      "Vetiver",
+      "Olive Tree"
     ],
     "description_fa": "عطر گرم و سیبی مردانه؛ مناسب پاییز و محیط اداری.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.383.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 5100,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/boss-bottled.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Hugo-Boss/Boss-Bottled-383.html",
+    "description_en": "Boss Bottled by Hugo Boss is a Woody Spicy fragrance for men. Boss Bottled was launched in 1998. Boss Bottled was created by Annick Menardo and Christian Dussoulier. Top notes are Apple, Plum, Bergamot, Lemon, Oakmoss and Geranium; middle notes are Cinnamon, Mahogany and Carnation; base notes are Vanilla, Sandalwood, Cedar, Vetiver and Olive Tree.",
+    "family_en": "Woody Spicy",
+    "gender_en": "men"
   },
   {
     "id": "mugler-angel",
@@ -637,36 +776,56 @@
     "country": "fr",
     "country_name": "فرانسه",
     "year": 1992,
-    "perfumer": "Olivier Cresp",
+    "perfumer": "Olivier Cresp and Yves de Chiris",
     "concentration": "EDP",
     "gender": "زنانه",
     "olfactory_family": "شرقی وانیلی",
     "top_notes": [
-      "coconut",
-      "cassia",
-      "jasmine",
-      "bergamot"
+      "Cotton Candy",
+      "Coconut",
+      "Cassis",
+      "Melon",
+      "Jasmine",
+      "Bergamot",
+      "Pineapple",
+      "Mandarin Orange"
     ],
     "heart_notes": [
-      "honey",
-      "apricot",
-      "chocolate",
-      "caramel"
+      "Honey",
+      "Red Berries",
+      "Blackberry",
+      "Plum",
+      "Apricot",
+      "Jasmine",
+      "Peach",
+      "Nutmeg",
+      "Caraway",
+      "Orchid",
+      "Rose",
+      "Lily-of-the-Valley"
     ],
     "base_notes": [
-      "tonka bean",
-      "vanilla",
-      "sandalwood",
-      "patchouli",
-      "musk"
+      "Patchouli",
+      "Chocolate",
+      "Caramel",
+      "Vanilla",
+      "Tonka Bean",
+      "Amber",
+      "Musk",
+      "Sandalwood"
     ],
     "description_fa": "پیشگام عطرهای شکلاتی-گورماند؛ شیرین، جسور و زمستانی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.704.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 4800,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/mugler-angel.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Mugler/Angel-704.html",
+    "description_en": "Angel by Mugler is a Oriental Vanilla fragrance for women. Angel was launched in 1992. Angel was created by Olivier Cresp and Yves de Chiris. Top notes are Cotton Candy, Coconut, Cassis, Melon, Jasmine, Bergamot, Pineapple and Mandarin Orange; middle notes are Honey, Red Berries, Blackberry, Plum, Apricot, Jasmine, Peach, Nutmeg, Caraway, Orchid, Rose and Lily-of-the-Valley; base notes are Patchouli, Chocolate, Caramel, Vanilla, Tonka Bean, Amber, Musk and Sandalwood.",
+    "family_en": "Oriental Vanilla",
+    "gender_en": "women"
   },
   {
     "id": "dior-homme-intense",
@@ -677,32 +836,34 @@
     "country": "fr",
     "country_name": "فرانسه",
     "year": 2011,
-    "perfumer": "Olivier Polge",
+    "perfumer": "François Demachy",
     "concentration": "EDP",
     "gender": "مردانه",
     "olfactory_family": "گل‌دار چوبی",
     "top_notes": [
-      "lavender",
-      "sage",
-      "bergamot"
+      "Lavender"
     ],
     "heart_notes": [
-      "iris",
-      "cacao",
-      "amber"
+      "Iris",
+      "Ambrette (Musk Mallow)",
+      "Pear"
     ],
     "base_notes": [
-      "leather",
-      "haitian vetiver",
-      "patchouli"
+      "Virginia Cedar",
+      "Vetiver"
     ],
     "description_fa": "عطر اغواکننده با سوسن و چرم؛ لوکس، شبانه و بالغ.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.13016.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 6100,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/dior-homme-intense.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Dior/Dior-Homme-Intense-2011-13016.html",
+    "description_en": "Dior Homme Intense 2011 by Dior is a Woody Floral Musk fragrance for men. Dior Homme Intense 2011 was launched in 2011. The nose behind this fragrance is François Demachy. Top note is Lavender; middle notes are Iris, Ambrette (Musk Mallow) and Pear; base notes are Virginia Cedar and Vetiver.",
+    "family_en": "Woody Floral Musk",
+    "gender_en": "men"
   },
   {
     "id": "jpg-ultramale",
@@ -718,29 +879,35 @@
     "gender": "مردانه",
     "olfactory_family": "کهربایی",
     "top_notes": [
-      "pear",
-      "bergamot",
-      "lavender",
-      "mint"
+      "Pear",
+      "Lavender",
+      "Mint",
+      "Bergamot",
+      "Lemon"
     ],
     "heart_notes": [
-      "cinnamon",
-      "clary sage",
-      "caraway"
+      "Cinnamon",
+      "Clary Sage",
+      "Caraway"
     ],
     "base_notes": [
-      "vanilla",
-      "tonka bean",
-      "amber",
-      "musk"
+      "Black Vanilla Husk",
+      "Amber",
+      "Patchouli",
+      "Cedar"
     ],
     "description_fa": "نسخه شدیدتر و شیرین‌تر Le Male با وانیل غنی؛ جسور و شبانه.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.30947.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 7300,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/jpg-ultramale.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Jean-Paul-Gaultier/Ultra-Male-30947.html",
+    "description_en": "Ultra Male by Jean Paul Gaultier is a Oriental Fougere fragrance for men. Ultra Male was launched in 2015. The nose behind this fragrance is Francis Kurkdjian. Top notes are Pear, Lavender, Mint, Bergamot and Lemon; middle notes are Cinnamon, Clary Sage and Caraway; base notes are Black Vanilla Husk, Amber, Patchouli and Cedar.",
+    "family_en": "Oriental Fougere",
+    "gender_en": "men"
   },
   {
     "id": "hermes-terre",
@@ -756,26 +923,32 @@
     "gender": "مردانه",
     "olfactory_family": "چوبی ادویه‌ای",
     "top_notes": [
-      "orange",
-      "grapefruit"
+      "Orange",
+      "Grapefruit"
     ],
     "heart_notes": [
-      "pelargonium",
-      "pepper"
+      "Pepper",
+      "Pelargonium",
+      "Flint"
     ],
     "base_notes": [
-      "cedar",
-      "patchouli",
-      "vetiver",
-      "benzoin"
+      "Vetiver",
+      "Cedar",
+      "Patchouli",
+      "Benzoin"
     ],
     "description_fa": "عطر خاکی و مرکباتی با الهام از زمین؛ آرام، بالغ و هنری.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.17.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 5800,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/hermes-terre.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Hermes/Terre-d-Hermes-17.html",
+    "description_en": "Terre d'Hermès by Hermès is a Woody Spicy fragrance for men. Terre d'Hermès was launched in 2006. The nose behind this fragrance is Jean-Claude Ellena. Top notes are Orange and Grapefruit; middle notes are Pepper, Pelargonium and Flint; base notes are Vetiver, Cedar, Patchouli and Benzoin.",
+    "family_en": "Woody Spicy",
+    "gender_en": "men"
   },
   {
     "id": "ck-one",
@@ -791,32 +964,41 @@
     "gender": "مشترک",
     "olfactory_family": "مرکباتی آروماتیک",
     "top_notes": [
-      "pineapple",
-      "green notes",
-      "mandarin",
-      "bergamot",
-      "lemon"
+      "Lemon",
+      "Green Notes",
+      "Bergamot",
+      "Mandarin Orange",
+      "Pineapple",
+      "Cardamom",
+      "Papaya"
     ],
     "heart_notes": [
-      "nutmeg",
-      "violet",
-      "jasmine",
-      "rose"
+      "Lily-of-the-Valley",
+      "Jasmine",
+      "Violet",
+      "Rose",
+      "Nutmeg",
+      "Freesia",
+      "Orris Root"
     ],
     "base_notes": [
-      "sandalwood",
-      "amber",
-      "musk",
-      "cedar",
-      "oakmoss"
+      "Green Accord",
+      "Musk",
+      "Cedar",
+      "Green Tea",
+      "Sandalwood",
+      "Oakmoss",
+      "Amber"
     ],
     "description_fa": "عطر مشترک کلاسیک و سبک؛ نماد دهه ۹۰ با تازگی مرکباتی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.276.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 8900,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/ck-one.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Calvin-Klein/CK-One-276.html"
   },
   {
     "id": "bvlgari-omnia",
@@ -832,29 +1014,39 @@
     "gender": "زنانه",
     "olfactory_family": "شرقی ادویه‌ای",
     "top_notes": [
-      "cardamom",
-      "ginger",
-      "saffron",
-      "black pepper"
+      "Ginger",
+      "Cardamom",
+      "Pepper",
+      "Saffron",
+      "Mandarin Orange"
     ],
     "heart_notes": [
-      "cinnamon",
-      "cloves",
-      "myrrh"
+      "Masala Chai",
+      "Nutmeg",
+      "Cinnamon",
+      "Almond",
+      "Cloves",
+      "Lotus"
     ],
     "base_notes": [
-      "tonka bean",
-      "almond",
-      "sandalwood",
-      "amber"
+      "White Chocolate",
+      "Sandalwood",
+      "Woody Notes",
+      "Tonka Bean",
+      "Guaiac Wood"
     ],
     "description_fa": "عطر شرقی گرم زنانه با ادویه‌ها و موم زنبور؛ خاص و زمستانی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.151.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 2700,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/bvlgari-omnia.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Bvlgari/Omnia-151.html",
+    "description_en": "Reviews ( 430 ) Omnia by Bvlgari is a Oriental fragrance for women. Omnia was launched in 2003. The nose behind this fragrance is Alberto Morillas. Top notes are Ginger, Cardamom, Pepper, Saffron and Mandarin Orange; middle notes are Masala Chai, Nutmeg, Cinnamon, Almond, Cloves and Lotus; base notes are White Chocolate, Sandalwood, Woody Notes, Tonka Bean and Guaiac Wood.",
+    "family_en": "Oriental",
+    "gender_en": "women"
   },
   {
     "id": "mb-legend",
@@ -865,35 +1057,40 @@
     "country": "de",
     "country_name": "آلمان",
     "year": 2011,
-    "perfumer": "Olivier Pescheux",
+    "perfumer": "Olivier Pescheux and Celine Perdriel",
     "concentration": "EDT",
     "gender": "مردانه",
     "olfactory_family": "آروماتیک فونر",
     "top_notes": [
-      "bergamot",
-      "lavender",
-      "verbena",
-      "pineapple leaf"
+      "Lavender",
+      "Pineapple",
+      "Bergamot",
+      "Lemon Verbena"
     ],
     "heart_notes": [
-      "coumarin",
-      "oakmoss",
-      "geranium",
-      "rose",
-      "apple"
+      "Red Apple",
+      "Dried Fruits",
+      "oak moss",
+      "Geranium",
+      "Coumarin",
+      "Rose"
     ],
     "base_notes": [
-      "sandalwood",
-      "patchouli",
-      "tonka bean"
+      "Tonka Bean",
+      "Sandalwood"
     ],
     "description_fa": "عطر مردانه کلاسیک و آرام با اسطوخودوس و چوب؛ قابل اعتماد و رسمی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.11784.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 3600,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/mb-legend.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Montblanc/Legend-11784.html",
+    "description_en": "Reviews ( 882 ) Legend by Montblanc is a Aromatic Fougere fragrance for men. Legend was launched in 2011. Legend was created by Olivier Pescheux and Celine Perdriel. Top notes are Lavender, Pineapple, Bergamot and Lemon Verbena; middle notes are Red Apple, Dried Fruits, oak moss, Geranium, Coumarin and Rose; base notes are Tonka Bean and Sandalwood.",
+    "family_en": "Aromatic Fougere",
+    "gender_en": "men"
   },
   {
     "id": "chanel-cocmad",
@@ -909,31 +1106,37 @@
     "gender": "زنانه",
     "olfactory_family": "شیپر گل‌دار",
     "top_notes": [
-      "orange",
-      "bergamot",
-      "mandarin"
+      "Orange",
+      "Mandarin Orange",
+      "Bergamot",
+      "Orange Blossom"
     ],
     "heart_notes": [
-      "mimosa",
-      "jasmine",
-      "rose",
-      "ylang-ylang"
+      "Turkish Rose",
+      "Jasmine",
+      "Mimosa",
+      "Ylang-Ylang"
     ],
     "base_notes": [
-      "patchouli",
-      "vetiver",
-      "tonka bean",
-      "vanilla",
-      "white musk",
-      "opoponax"
+      "Patchouli",
+      "White Musk",
+      "Vanilla",
+      "Vetiver",
+      "Tonka Bean",
+      "Opoponax"
     ],
     "description_fa": "عطر زنانه مدرن و جذاب با پاچولی و گل‌ها؛ پرفروش‌ترین عطر زنانه.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.611.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 9400,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/chanel-cocmad.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Chanel/Coco-Mademoiselle-611.html",
+    "description_en": "Coco Mademoiselle by Chanel is a Oriental Floral fragrance for women. Coco Mademoiselle was launched in 2001. The nose behind this fragrance is Jacques Polge. Top notes are Orange, Mandarin Orange, Bergamot and Orange Blossom; middle notes are Turkish Rose, Jasmine, Mimosa and Ylang-Ylang; base notes are Patchouli, White Musk, Vanilla, Vetiver, Tonka Bean and Opoponax.",
+    "family_en": "Oriental Floral",
+    "gender_en": "women"
   },
   {
     "id": "versace-dylanblue",
@@ -949,29 +1152,36 @@
     "gender": "مردانه",
     "olfactory_family": "آروماتیک",
     "top_notes": [
-      "bergamot",
-      "grapefruit",
-      "fig leaf",
-      "aquatic notes"
+      "Calabrian bergamot",
+      "Water Notes",
+      "Grapefruit",
+      "Fig Leaf"
     ],
     "heart_notes": [
-      "violet leaf",
-      "papyrus",
-      "black pepper",
-      "patchouli"
+      "Ambroxan",
+      "Black Pepper",
+      "Patchouli",
+      "Violet Leaf",
+      "Papyrus"
     ],
     "base_notes": [
-      "saffron",
-      "musk",
-      "tonka bean"
+      "Incense",
+      "Musk",
+      "Tonka Bean",
+      "Saffron"
     ],
     "description_fa": "عطر تازه و آبی-چوبی مردانه با نت‌های انجیر؛ مدرن و چندمنظوره.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.40031.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 6500,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/versace-dylanblue.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Versace/Versace-Pour-Homme-Dylan-Blue-40031.html",
+    "description_en": "Versace Pour Homme Dylan Blue by Versace is a Aromatic Fougere fragrance for men. Versace Pour Homme Dylan Blue was launched in 2016. The nose behind this fragrance is Alberto Morillas. Top notes are Calabrian bergamot, Water Notes, Grapefruit and Fig Leaf; middle notes are Ambroxan, Black Pepper, Patchouli, Violet Leaf and Papyrus; base notes are Incense, Musk, Tonka Bean and Saffron.",
+    "family_en": "Aromatic Fougere",
+    "gender_en": "men"
   },
   {
     "id": "armani-swy",
@@ -982,34 +1192,34 @@
     "country": "fr",
     "country_name": "فرانسه",
     "year": 2017,
-    "perfumer": "Cécile Matton",
+    "perfumer": "Cecile Matton",
     "concentration": "EDP",
     "gender": "مردانه",
     "olfactory_family": "کهربایی ادویه‌ای",
     "top_notes": [
-      "cardamom",
-      "pink pepper",
-      "juniper berries",
-      "mandarin"
+      "Chestnut",
+      "Sugar"
     ],
     "heart_notes": [
-      "cinnamon",
-      "sage",
-      "lavender",
-      "toffee"
+      "Lavender",
+      "Sage"
     ],
     "base_notes": [
-      "vanilla",
-      "amber",
-      "tonka bean"
+      "Vanilla",
+      "Smoke"
     ],
     "description_fa": "عطر شیرین و گرم با وانیل و تافی؛ رمانتیک و مناسب شب.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.45258.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 5700,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/armani-swy.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Giorgio-Armani/Emporio-Armani-Stronger-With-You-45258.html",
+    "description_en": "Reviews ( 909 ) Emporio Armani Stronger With You by Giorgio Armani is a Aromatic Fougere fragrance for men. Emporio Armani Stronger With You was launched in 2017. The nose behind this fragrance is Cecile Matton. Top notes are Chestnut and Sugar; middle notes are Lavender and Sage; base notes are Vanilla and Smoke.",
+    "family_en": "Aromatic Fougere",
+    "gender_en": "men"
   },
   {
     "id": "pr-invictus",
@@ -1020,33 +1230,37 @@
     "country": "fr",
     "country_name": "فرانسه",
     "year": 2013,
-    "perfumer": "Véronique Nyberg",
+    "perfumer": "Veronique Nyberg, Anne Flipo, Olivier Polge and Dominique Ropion",
     "concentration": "EDT",
     "gender": "مردانه",
     "olfactory_family": "چوبی آبی",
     "top_notes": [
-      "grapefruit",
-      "marine accord",
-      "mandarin"
+      "Sea Notes",
+      "Grapefruit",
+      "Mandarin Orange"
     ],
     "heart_notes": [
-      "bay leaf",
-      "jasmine",
-      "cardamom"
+      "Bay Leaf",
+      "Jasmine"
     ],
     "base_notes": [
-      "oakmoss",
-      "patchouli",
-      "ambergris",
-      "labdanum"
+      "Ambergris",
+      "Guaiac Wood",
+      "Oakmoss",
+      "Patchouli"
     ],
     "description_fa": "عطر تازه و ورزشی مردانه با اکورد دریایی؛ جوانان و تابستان.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.18471.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 7100,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/pr-invictus.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Rabanne/Invictus-18471.html",
+    "description_en": "Invictus by Rabanne is a Woody Aquatic fragrance for men. Invictus was launched in 2013. Invictus was created by Veronique Nyberg, Anne Flipo, Olivier Polge and Dominique Ropion. Top notes are Sea Notes, Grapefruit and Mandarin Orange; middle notes are Bay Leaf and Jasmine; base notes are Ambergris, Guaiac Wood, Oakmoss and Patchouli.",
+    "family_en": "Woody Aquatic",
+    "gender_en": "men"
   },
   {
     "id": "lancome-lviebelle",
@@ -1057,32 +1271,37 @@
     "country": "fr",
     "country_name": "فرانسه",
     "year": 2012,
-    "perfumer": "Olivier Polge",
+    "perfumer": "Olivier Polge, Dominique Ropion and Anne Flipo",
     "concentration": "EDP",
     "gender": "زنانه",
     "olfactory_family": "سوسن گورماند",
     "top_notes": [
-      "black currant",
-      "pear"
+      "Black Currant",
+      "Pear"
     ],
     "heart_notes": [
-      "iris",
-      "jasmine",
-      "orange blossom"
+      "Iris",
+      "Jasmine",
+      "Orange Blossom"
     ],
     "base_notes": [
-      "praline",
-      "vanilla",
-      "patchouli",
-      "tonka bean"
+      "Praline",
+      "Vanilla",
+      "Patchouli",
+      "Tonka Bean"
     ],
     "description_fa": "عطر شیرین و گل‌دار زنانه با سوسن و پرالین؛ خوش‌بینانه و گرم.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.14982.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 7700,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/lancome-lviebelle.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Lancome/La-Vie-Est-Belle-14982.html",
+    "description_en": "La Vie Est Belle by Lancôme is a Floral Fruity Gourmand fragrance for women. La Vie Est Belle was launched in 2012. La Vie Est Belle was created by Olivier Polge, Dominique Ropion and Anne Flipo. Top notes are Black Currant and Pear; middle notes are Iris, Jasmine and Orange Blossom; base notes are Praline, Vanilla, Patchouli and Tonka Bean.",
+    "family_en": "Floral Fruity Gourmand",
+    "gender_en": "women"
   },
   {
     "id": "ysl-libre",
@@ -1093,33 +1312,39 @@
     "country": "fr",
     "country_name": "فرانسه",
     "year": 2019,
-    "perfumer": "Anne Flipo",
+    "perfumer": "Anne Flipo and Carlos Benaïm",
     "concentration": "EDP",
     "gender": "زنانه",
     "olfactory_family": "کهربایی اسطوخودوسی",
     "top_notes": [
-      "mandarin",
-      "lavender",
-      "bergamot"
+      "Lavender",
+      "Mandarin Orange",
+      "Black Currant",
+      "Petitgrain"
     ],
     "heart_notes": [
-      "orange blossom",
-      "jasmine",
-      "ginger"
+      "Lavender",
+      "Orange Blossom",
+      "Jasmine"
     ],
     "base_notes": [
-      "vanilla",
-      "cedar",
-      "ambergris",
-      "musk"
+      "Madagascar Vanilla",
+      "Musk",
+      "Cedar",
+      "Ambergris"
     ],
     "description_fa": "عطر زنانه جسور با اسطوخودوس و وانیل؛ نماد آزادی و مدرنیته.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.56077.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 6300,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/ysl-libre.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Yves-Saint-Laurent/Libre-56077.html",
+    "description_en": "Libre by Yves Saint Laurent is a Oriental Fougere fragrance for women. Libre was launched in 2019. Libre was created by Anne Flipo and Carlos Benaïm. Top notes are Lavender, Mandarin Orange, Black Currant and Petitgrain; middle notes are Lavender, Orange Blossom and Jasmine; base notes are Madagascar Vanilla, Musk, Cedar and Ambergris.",
+    "family_en": "Oriental Fougere",
+    "gender_en": "women"
   },
   {
     "id": "nr-forhim",
@@ -1149,12 +1374,17 @@
       "vetiver"
     ],
     "description_fa": "عطر مشک‌دار و ملایم مردانه با سوسن و وتیور؛ آرام و ظریف.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.1063.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 4200,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/nr-forhim.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Narciso-Rodriguez/Narciso-Rodriguez-for-Him-1063.html",
+    "description_en": "Reviews ( 692 ) Narciso Rodriguez for Him by Narciso Rodriguez is a Aromatic Fougere fragrance for men. Narciso Rodriguez for Him was launched in 2007.",
+    "family_en": "Aromatic Fougere",
+    "gender_en": "men"
   },
   {
     "id": "lalique-encrenoire",
@@ -1170,23 +1400,25 @@
     "gender": "مردانه",
     "olfactory_family": "چوبی",
     "top_notes": [
-      "cypress",
-      "vetiver"
+      "Cypress"
     ],
-    "heart_notes": [
-      "iris"
-    ],
+    "heart_notes": [],
     "base_notes": [
-      "cashmeran",
-      "musk"
+      "Cashmere Wood",
+      "Musk"
     ],
     "description_fa": "عطر چوبی تاریک و وتیور-محور؛ هنری، عمیق و اقتصادی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.1834.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 3800,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/lalique-encrenoire.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Lalique/Encre-Noire-1834.html",
+    "description_en": "Encre Noire by Lalique is a Woody Aromatic fragrance for men. Encre Noire was launched in 2006. The nose behind this fragrance is Nathalie Lorson. Top note is Cypress; middle note is Vetiver; base notes are Cashmere Wood and Musk.",
+    "family_en": "Woody Aromatic",
+    "gender_en": "men"
   },
   {
     "id": "guerlain-lprn",
@@ -1202,29 +1434,36 @@
     "gender": "زنانه",
     "olfactory_family": "گیلاسی گورماند",
     "top_notes": [
-      "almond",
-      "bergamot",
-      "sour cherry",
-      "red fruits"
+      "Sour Cherry",
+      "Almond",
+      "Red Berries",
+      "Bergamot"
     ],
     "heart_notes": [
-      "rose",
-      "tea",
-      "licorice"
+      "Licorice",
+      "Rose",
+      "Tea",
+      "Taif Rose"
     ],
     "base_notes": [
-      "tonka bean",
-      "anise",
-      "patchouli",
-      "iris"
+      "Vanilla",
+      "Anise",
+      "Tonka Bean",
+      "Patchouli",
+      "Iris"
     ],
     "description_fa": "عطر شیرین و گیلاسی زنانه با نت‌های گورماند؛ سرزنده و خاص.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.14681.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 3100,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/guerlain-lprn.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Guerlain/La-Petite-Robe-Noire-14681.html",
+    "description_en": "Reviews ( 825 ) La Petite Robe Noire by Guerlain is a Oriental Vanilla fragrance for women. La Petite Robe Noire was launched in 2012. The nose behind this fragrance is Thierry Wasser. Top notes are Sour Cherry, Almond, Red Berries and Bergamot; middle notes are Licorice, Rose, Tea and Taif Rose; base notes are Vanilla, Anise, Tonka Bean, Patchouli and Iris.",
+    "family_en": "Oriental Vanilla",
+    "gender_en": "women"
   },
   {
     "id": "creed-smw",
@@ -1240,28 +1479,28 @@
     "gender": "مشترک",
     "olfactory_family": "آروماتیک",
     "top_notes": [
-      "bergamot",
-      "mandarin",
-      "petitgrain"
+      "Bergamot",
+      "Mandarin Orange"
     ],
     "heart_notes": [
-      "green tea",
-      "black currant",
-      "galbanum"
+      "Green Tea",
+      "Black Currant"
     ],
     "base_notes": [
-      "musk",
-      "haitian vetiver",
-      "oakmoss",
-      "sandalwood"
+      "Musk",
+      "Petitgrain",
+      "Sandalwood",
+      "Galbanum"
     ],
     "description_fa": "عطر تازه و معدنی با چای سبز؛ تداعی‌کننده کوهستان خنک.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.472.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 5200,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/creed-smw.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Creed/Silver-Mountain-Water-472.html"
   },
   {
     "id": "bvlgari-aqva",
@@ -1272,30 +1511,39 @@
     "country": "it",
     "country_name": "ایتالیا",
     "year": 2005,
-    "perfumer": "Jacques Cavallier",
+    "perfumer": "Jacques Cavallier Belletrud",
     "concentration": "EDT",
     "gender": "مردانه",
     "olfactory_family": "آبی",
     "top_notes": [
-      "mandarin",
-      "santolina",
-      "posidonia"
+      "Mandarin Orange",
+      "Orange",
+      "Petitgrain"
     ],
     "heart_notes": [
-      "clary sage",
-      "geranium"
+      "Seaweed",
+      "Lavender",
+      "Cotton Flower"
     ],
     "base_notes": [
-      "cedar",
-      "amber"
+      "Virginia Cedar",
+      "Woodsy Notes",
+      "Patchouli",
+      "Clary Sage",
+      "Amber"
     ],
     "description_fa": "عطر آبی مردانه با الهام از گیاهان دریایی؛ تازه و طبیعی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.153.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 2900,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/bvlgari-aqva.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Bvlgari/Aqva-Pour-Homme-153.html",
+    "description_en": "Reviews ( 759 ) Aqva Pour Homme by Bvlgari is a Aromatic Aquatic fragrance for men. Aqva Pour Homme was launched in 2005. The nose behind this fragrance is Jacques Cavallier Belletrud. Top notes are Mandarin Orange, Orange and Petitgrain; middle notes are Seaweed, Lavender and Cotton Flower; base notes are Virginia Cedar, Woodsy Notes, Patchouli, Clary Sage and Amber.",
+    "family_en": "Aromatic Aquatic",
+    "gender_en": "men"
   },
   {
     "id": "nishane-hacivat",
@@ -1311,26 +1559,28 @@
     "gender": "مشترک",
     "olfactory_family": "شیپر میوه‌ای",
     "top_notes": [
-      "pineapple",
-      "bergamot",
-      "black currant"
+      "Pineapple",
+      "Grapefruit",
+      "Bergamot"
     ],
     "heart_notes": [
-      "patchouli",
-      "turkish rose"
+      "Cedar",
+      "Patchouli",
+      "Jasmine"
     ],
     "base_notes": [
-      "oakmoss",
-      "woody notes",
-      "musk"
+      "Oakmoss",
+      "Woody Notes"
     ],
     "description_fa": "عطر آناناسی-خزه‌ای درخشان با شباهت به Aventus اما عمیق‌تر.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.44174.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 5900,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/nishane-hacivat.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Nishane/Hacivat-44174.html"
   },
   {
     "id": "initio-sideeffect",
@@ -1360,12 +1610,14 @@
       "rum"
     ],
     "description_fa": "عطر گرم و مسکرکننده با رام، تنباکو و وانیل؛ لوکس و شبانه.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.42260.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 4600,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/initio-sideeffect.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Initio-Parfums-Prives/Side-Effect-42260.html"
   },
   {
     "id": "pen-sartorial",
@@ -1381,33 +1633,47 @@
     "gender": "مردانه",
     "olfactory_family": "فونر",
     "top_notes": [
-      "bergamot",
-      "black pepper",
-      "lavender",
-      "aldehydes"
+      "Metallic notes",
+      "Aldehydes",
+      "Cardamon",
+      "Water Notes",
+      "Black Pepper",
+      "Violet Leaf",
+      "Ginger",
+      "Neroli"
     ],
     "heart_notes": [
-      "beeswax",
-      "leather",
-      "iris",
-      "violet leaf",
-      "mimosa"
+      "Lavender",
+      "Beeswax",
+      "Leather",
+      "Lime (Linden Blossom)",
+      "Cyclamen"
     ],
     "base_notes": [
-      "cedar",
-      "tonka bean",
-      "coumarin",
-      "oakmoss",
-      "honey",
-      "musk"
+      "Oakmoss",
+      "Honey",
+      "Woody Notes",
+      "Patchouli",
+      "Tonka Bean",
+      "Amber",
+      "Vanilla",
+      "White Musk",
+      "Myrrh",
+      "Cedar",
+      "Gurjan balsam"
     ],
     "description_fa": "عطر مردانه انگلیسی اصیل با الهام از خیاطی ساویل رو؛ کلاسیک و ظریف.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.10559.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 2400,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/pen-sartorial.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Penhaligon-s/Sartorial-10559.html",
+    "description_en": "Reviews ( 402 ) Sartorial by Penhaligon's is a Aromatic Fougere fragrance for men. Sartorial was launched in 2010. The nose behind this fragrance is Bertrand Duchaufour. Top notes are Metallic notes, Aldehydes, Cardamon, Water Notes, Black Pepper, Violet Leaf, Ginger and Neroli; middle notes are Lavender, Beeswax, Leather, Lime (Linden Blossom) and Cyclamen; base notes are Oakmoss, Honey, Woody Notes, Patchouli, Tonka Bean, Amber, Vanilla, White Musk, Myrrh, Cedar and Gurjan balsam.",
+    "family_en": "Aromatic Fougere",
+    "gender_en": "men"
   },
   {
     "id": "pen-halfeti",
@@ -1423,36 +1689,37 @@
     "gender": "مشترک",
     "olfactory_family": "ادویه‌ای چوبی",
     "top_notes": [
-      "bergamot",
-      "grapefruit",
-      "lemon",
-      "saffron",
-      "cardamom",
-      "nutmeg"
+      "Cypress Leaf",
+      "Saffron",
+      "Cardamom",
+      "Artemisia",
+      "Bergamot",
+      "Grapefruit"
     ],
     "heart_notes": [
-      "bulgarian rose",
-      "jasmine",
-      "geranium",
-      "cypress",
-      "oud",
-      "amber"
+      "Bulgarian Rose",
+      "Nutmeg",
+      "Jasmine"
     ],
     "base_notes": [
-      "leather",
-      "vanilla",
-      "musk",
-      "cedar",
-      "sandalwood",
-      "tonka bean"
+      "Agarwood (Oud)",
+      "Cedar",
+      "Leather",
+      "Sandalwood",
+      "Amber",
+      "Tonka Bean",
+      "Vanilla",
+      "Musk"
     ],
     "description_fa": "عطر شرقی-چوبی غنی با رز، عود و چرم؛ الهام‌گرفته از شهر نیمه‌افسانه‌ای حلفتی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.31396.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 3900,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/pen-halfeti.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Penhaligon-s/Halfeti-31396.html"
   },
   {
     "id": "xerjoff-naxos",
@@ -1468,28 +1735,30 @@
     "gender": "مشترک",
     "olfactory_family": "آروماتیک فونر",
     "top_notes": [
-      "bergamot",
-      "lavender",
-      "lemon"
+      "Lavender",
+      "Bergamot",
+      "Lemon"
     ],
     "heart_notes": [
-      "honey",
-      "cinnamon",
-      "tonka bean",
-      "patchouli"
+      "Honey",
+      "Cinnamon",
+      "Cashmeran",
+      "Jasmine Sambac"
     ],
     "base_notes": [
-      "tobacco",
-      "vanilla",
-      "tonka"
+      "Tobacco Leaf",
+      "Vanilla",
+      "Tonka Bean"
     ],
     "description_fa": "عطر لوکس ایتالیایی با عسل، تنباکو و وانیل؛ گرم، شیرین و هنری.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.30529.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 4400,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/xerjoff-naxos.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Xerjoff/XJ-1861-Naxos-30529.html"
   },
   {
     "id": "amouage-reflection",
@@ -1499,36 +1768,40 @@
     "brand_id": "amouage",
     "country": "om",
     "country_name": "عمان",
-    "year": 2007,
-    "perfumer": "Maurice Roucel",
+    "year": 2006,
+    "perfumer": "Lucas Sieuzac",
     "concentration": "EDP",
     "gender": "مردانه",
     "olfactory_family": "گل‌دار چوبی",
     "top_notes": [
-      "rosemary",
-      "red pepper",
-      "bitter orange"
+      "Rosemary",
+      "Pink Pepper",
+      "Petitgrain"
     ],
     "heart_notes": [
-      "jasmine",
-      "neroli",
-      "orange blossom",
-      "ylang-ylang",
-      "cyclamen"
+      "Jasmine",
+      "Neroli",
+      "Orris Root",
+      "Ylang-Ylang"
     ],
     "base_notes": [
-      "cedarwood",
-      "sandalwood",
-      "patchouli",
-      "vetiver"
+      "Sandalwood",
+      "Cedar",
+      "Vetiver",
+      "Patchouli"
     ],
     "description_fa": "عطر مردانه گل‌دار لوکس عمانی با یاس و چوب؛ متین و اشرافی.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.920.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 3400,
-    "trending": false
+    "trending": false,
+    "image_local": "images/perfumes/amouage-reflection.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Amouage/Reflection-Man-920.html",
+    "description_en": "Reflection Man by Amouage is a Woody Floral Musk fragrance for men. Reflection Man was launched in 2006. The nose behind this fragrance is Lucas Sieuzac. Top notes are Rosemary, Pink Pepper and Petitgrain; middle notes are Jasmine, Neroli, Orris Root and Ylang-Ylang; base notes are Sandalwood, Cedar, Vetiver and Patchouli.",
+    "family_en": "Woody Floral Musk",
+    "gender_en": "men"
   },
   {
     "id": "amouage-interlude",
@@ -1541,36 +1814,36 @@
     "year": 2012,
     "perfumer": "Pierre Negrin",
     "concentration": "EDP",
-    "gender": "مشترک",
+    "gender": "مردانه",
     "olfactory_family": "شرقی چوبی",
     "top_notes": [
-      "oregano",
-      "pepper",
-      "bergamot"
+      "Oregano",
+      "Pepper",
+      "Bergamot"
     ],
     "heart_notes": [
-      "amber",
-      "incense",
-      "opoponax",
-      "labdanum",
-      "patchouli",
-      "rose"
+      "Incense",
+      "Opoponax",
+      "Amber",
+      "Labdanum"
     ],
     "base_notes": [
-      "castoreum",
-      "agarwood",
-      "civet",
-      "leather",
-      "oakmoss",
-      "saffron",
-      "sandalwood"
+      "Agarwood (Oud)",
+      "Leather",
+      "Sandalwood",
+      "Patchouli"
     ],
     "description_fa": "عطر تاریک و پیچیده با عود، چرم و کندر؛ عمیق، آتشین و نادر.",
-    "image_url": null,
-    "source": "Fragrantica",
+    "image_url": "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.15294.webp",
+    "source": "Fragrantica (obscura stealth + curl)",
     "retrieved_at": "2026-11-29T23:43:40.736Z",
-    "updated_at": "2026-11-29T23:43:40.736Z",
+    "updated_at": "2026-11-30T18:22:02.510Z",
     "views": 3700,
-    "trending": true
+    "trending": true,
+    "image_local": "images/perfumes/amouage-interlude.webp",
+    "fragrantica_url": "https://www.fragrantica.com/perfume/Amouage/Interlude-Man-15294.html",
+    "description_en": "Interlude Man by Amouage is a Oriental Woody fragrance for men. Interlude Man was launched in 2012. The nose behind this fragrance is Pierre Negrin. Top notes are Oregano, Pepper and Bergamot; middle notes are Incense, Opoponax, Amber and Labdanum; base notes are Agarwood (Oud), Leather, Sandalwood and Patchouli.",
+    "family_en": "Oriental Woody",
+    "gender_en": "men"
   }
 ]
